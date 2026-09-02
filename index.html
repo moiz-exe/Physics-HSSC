@@ -1,0 +1,3480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMK Physics One Shot Revision with Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #14241a;
+    --bg2: #1a2e20;
+    --bg3: #203a28;
+    --card: #24402e;
+    --border: #3d5c46;
+    --accent: #ffd23f;
+    --accent2: #ff8c66;
+    --accent3: #8ecae6;
+    --accent4: #ff8fc4;
+    --gold: #f2a154;
+    --text: #f2efe2;
+    --text2: #a9baa4;
+    --danger: #ff5470;
+    --success: #7cd992;
+    --purple: #b39ddb;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      repeating-linear-gradient(0deg, rgba(242,239,226,0.035) 0px, rgba(242,239,226,0.035) 1px, transparent 1px, transparent 42px),
+      repeating-linear-gradient(90deg, rgba(242,239,226,0.035) 0px, rgba(242,239,226,0.035) 1px, transparent 1px, transparent 42px),
+      radial-gradient(ellipse at 10% 0%, rgba(255,210,63,0.05) 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 100%, rgba(142,202,230,0.05) 0%, transparent 45%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* chalk-dust specks, chalkboard classroom feel */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(circle at 12% 22%, rgba(242,239,226,0.25) 0px, transparent 1.4px),
+      radial-gradient(circle at 78% 8%, rgba(242,239,226,0.18) 0px, transparent 1.2px),
+      radial-gradient(circle at 45% 60%, rgba(242,239,226,0.2) 0px, transparent 1.3px),
+      radial-gradient(circle at 88% 75%, rgba(242,239,226,0.15) 0px, transparent 1.1px),
+      radial-gradient(circle at 25% 88%, rgba(242,239,226,0.2) 0px, transparent 1.3px),
+      radial-gradient(circle at 60% 35%, rgba(242,239,226,0.15) 0px, transparent 1.1px);
+    background-size: 380px 380px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: radial-gradient(ellipse at 20% 50%, #0d3b2a 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #2b1a3b 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, #1a3b0d 0%, transparent 60%),
+                var(--bg);
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content:'';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(255,210,63,0.15) 1px, transparent 0);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    background: rgba(255,210,63,0.1);
+    border: 1px solid rgba(255,210,63,0.3);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 0 0 0 rgba(255,210,63,0.3); }
+    50%{ box-shadow: 0 0 0 8px rgba(255,210,63,0); }
+  }
+
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffd23f 0%, #8ecae6 50%, #f2a154 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    font-weight: 400;
+    color: var(--accent4);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+
+  .stat-box {
+    background: rgba(242,239,226,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-box .label {
+    font-size: 0.8rem;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== NAV ===== */
+  .toc {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .toc a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(255,210,63,0.1);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ===== CHAPTER SECTIONS ===== */
+  .chapter {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .chapter-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    background: var(--accent);
+    color: #000;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .chapter-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-title::before {
+    content:'';
+    width: 3px;
+    height: 1em;
+    background: var(--accent);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  /* ===== CONCEPT BLOCKS ===== */
+  .concept {
+    background: rgba(255,210,63,0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .concept h4 {
+    color: var(--accent);
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+
+  .concept p, .concept li { font-size: 0.95rem; color: var(--text2); }
+  .concept ul { padding-left: 1.2rem; }
+  .concept li { margin: 0.2rem 0; }
+
+  /* ===== FORMULA BOX ===== */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .formula-box {
+    background: rgba(142,202,230,0.05);
+    border: 1px solid rgba(142,202,230,0.3);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .formula-box .f-name {
+    font-size: 0.8rem;
+    color: var(--text2);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .formula-box .f-eq {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  .formula-box .f-note {
+    font-size: 0.78rem;
+    color: var(--text2);
+    margin-top: 0.3rem;
+  }
+
+  /* ===== DIFF TABLE ===== */
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .diff-table th {
+    background: rgba(179,157,219,0.2);
+    color: var(--purple);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(179,157,219,0.3);
+  }
+
+  .diff-table td {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+
+  .diff-table tr:nth-child(even) td {
+    background: rgba(242,239,226,0.02);
+  }
+
+  /* ===== NUMERICAL BOX ===== */
+  .numerical {
+    background: rgba(255,140,102,0.05);
+    border: 1px solid rgba(255,140,102,0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.2rem 0;
+  }
+
+  .numerical .n-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+  }
+
+  .numerical .n-q {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .numerical .n-step {
+    background: rgba(242,239,226,0.04);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    margin: 0.4rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent3);
+  }
+
+  .numerical .n-ans {
+    margin-top: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 0.95rem;
+  }
+
+  /* ===== CHEATSHEET ===== */
+  .cheatsheet {
+    background: linear-gradient(135deg, #16321a, #172a1d);
+    border: 1px solid rgba(142,202,230,0.3);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cheatsheet::before {
+    content: '⚡ CHEATSHEET';
+    position: absolute;
+    top: 0.8rem;
+    right: 1rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    color: var(--accent3);
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+  }
+
+  .cheatsheet h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--accent3);
+    margin-bottom: 1rem;
+  }
+
+  .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .cs-item {
+    background: rgba(142,202,230,0.07);
+    border: 1px solid rgba(142,202,230,0.2);
+    border-radius: 8px;
+    padding: 0.7rem;
+  }
+
+  .cs-item .cs-label {
+    font-size: 0.75rem;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .cs-item .cs-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  /* ===== IMPORTANT TAGS ===== */
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .tag-hot { background: rgba(255,84,112,0.2); color: var(--danger); border: 1px solid rgba(255,84,112,0.4); }
+  .tag-key { background: rgba(255,210,63,0.15); color: var(--accent); border: 1px solid rgba(255,210,63,0.3); }
+  .tag-num { background: rgba(242,161,84,0.15); color: var(--gold); border: 1px solid rgba(242,161,84,0.3); }
+  .tag-def { background: rgba(179,157,219,0.15); color: var(--purple); border: 1px solid rgba(179,157,219,0.3); }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    text-align: center;
+    margin: 4rem 0;
+    position: relative;
+  }
+
+  .section-divider::before {
+    content:'';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .section-divider span {
+    position: relative;
+    background: var(--bg);
+    padding: 0 1rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  /* ===== TEST SECTION ===== */
+  .test-section {
+    background: linear-gradient(135deg, #182b1e, #3b1a10, #142a18);
+    border-top: 2px solid var(--accent4);
+    padding: 4rem 0;
+  }
+
+  .test-hero {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: radial-gradient(ellipse at center, rgba(255,143,196,0.1) 0%, transparent 70%);
+    border-radius: 24px;
+    margin-bottom: 3rem;
+  }
+
+  .test-hero h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: var(--accent4);
+    margin-bottom: 0.5rem;
+  }
+
+  .test-hero p {
+    color: var(--text2);
+    font-size: 0.95rem;
+  }
+
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    background: rgba(242,161,84,0.1);
+    border: 1px solid rgba(242,161,84,0.3);
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    display: inline-block;
+    margin: 2rem 0 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== MCQ ===== */
+  .mcq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .mcq-item .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .mcq-item .q-text {
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .mcq-option {
+    background: rgba(242,239,226,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.88rem;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mcq-option:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .reveal-btn {
+    background: rgba(242,161,84,0.1);
+    border: 1px solid rgba(242,161,84,0.4);
+    color: var(--gold);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reveal-btn:hover {
+    background: rgba(242,161,84,0.2);
+  }
+
+  .answer-reveal {
+    display: none;
+    margin-top: 0.8rem;
+    background: rgba(124,217,146,0.1);
+    border: 1px solid rgba(124,217,146,0.3);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .answer-reveal.shown { display: block; }
+
+  .answer-reveal .ans-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--success);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .answer-reveal .ans-text {
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  .answer-reveal .ans-explain {
+    color: var(--text2);
+    font-size: 0.83rem;
+    margin-top: 0.3rem;
+  }
+
+  /* ===== SHORT Q ===== */
+  .short-q {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .short-q .q-text {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .short-answer {
+    display: none;
+    background: rgba(255,210,63,0.07);
+    border: 1px solid rgba(255,210,63,0.25);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .short-answer.shown { display: block; }
+
+  /* ===== LONG Q ===== */
+  .long-q {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+  }
+
+  .long-q .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .long-q .q-text {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .marks-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    background: rgba(255,140,102,0.2);
+    color: var(--accent2);
+    border: 1px solid rgba(255,140,102,0.4);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  .long-answer {
+    display: none;
+    margin-top: 1rem;
+  }
+
+  .long-answer.shown { display: block; }
+
+  .long-answer .la-section {
+    background: rgba(255,210,63,0.05);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+  }
+
+  .long-answer .la-section h5 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .long-answer .la-section p, .long-answer .la-section li {
+    font-size: 0.9rem;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  .long-answer .la-section ul { padding-left: 1.2rem; }
+  .long-answer .la-section li { margin: 0.3rem 0; }
+
+  .long-answer .la-formula {
+    background: rgba(142,202,230,0.08);
+    border: 1px dashed rgba(142,202,230,0.4);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent3);
+    text-align: center;
+    margin: 0.6rem 0;
+  }
+
+  /* ===== WARNING / TIP ===== */
+  .tip-box {
+    background: rgba(242,161,84,0.07);
+    border: 1px solid rgba(242,161,84,0.3);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+    color: var(--gold);
+  }
+
+  .tip-box::before { content: '⚡ TIP: '; font-weight: 700; }
+
+  .warn-box {
+    background: rgba(255,84,112,0.07);
+    border: 1px solid rgba(255,84,112,0.3);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+    color: var(--danger);
+  }
+
+  .warn-box::before { content: '🔥 EXAM HOT: '; font-weight: 700; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+    text-align: center;
+    color: var(--text2);
+    font-size: 0.85rem;
+  }
+
+  footer .footer-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== CONTACT WIDGET ===== */
+  .contact-fab-wrap {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .contact-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.6rem 1rem 0.6rem 0.7rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .contact-option .contact-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-option.mail .contact-icon { background: rgba(255,210,63,0.18); color: var(--accent); }
+  .contact-option.whatsapp .contact-icon { background: rgba(124,217,146,0.18); color: var(--success); }
+
+  .contact-option.mail:hover { border-color: var(--accent); background: rgba(255,210,63,0.08); }
+  .contact-option.whatsapp:hover { border-color: var(--success); background: rgba(124,217,146,0.08); }
+
+  .contact-fab-wrap.open .contact-option {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .contact-fab {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    color: var(--bg);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.4), 0 0 0 0 rgba(255,210,63,0.4);
+    animation: fabPulse 2.4s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+
+  .contact-fab:hover { transform: scale(1.08); }
+
+  .contact-fab-wrap.open .contact-fab { transform: rotate(45deg); }
+  .contact-fab-wrap.open .contact-fab:hover { transform: rotate(45deg) scale(1.08); }
+
+  @keyframes fabPulse {
+    0%,100% { box-shadow: 0 10px 26px rgba(0,0,0,0.4), 0 0 0 0 rgba(255,210,63,0.35); }
+    50% { box-shadow: 0 10px 26px rgba(0,0,0,0.4), 0 0 0 10px rgba(255,210,63,0); }
+  }
+
+  /* ===== CONTACT SECTION (bottom of page) ===== */
+  .contact-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3.5rem 2rem;
+    text-align: center;
+  }
+
+  .contact-section h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-section p.contact-sub {
+    color: var(--text2);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .contact-btn:hover { transform: translateY(-3px); }
+
+  .contact-btn.mail {
+    background: rgba(255,210,63,0.08);
+    color: var(--accent);
+  }
+  .contact-btn.mail:hover { border-color: var(--accent); box-shadow: 0 10px 24px rgba(255,210,63,0.15); }
+
+  .contact-btn.whatsapp {
+    background: rgba(124,217,146,0.08);
+    color: var(--success);
+  }
+  .contact-btn.whatsapp:hover { border-color: var(--success); box-shadow: 0 10px 24px rgba(124,217,146,0.15); }
+
+  .contact-btn .contact-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .mcq-options { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .cs-grid { grid-template-columns: 1fr 1fr; }
+    .long-q { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-badge">FBISE · CLASS XII · PHYSICS</div>
+  <h1>AMK PHYSICS</h1>
+  <h2>ONE SHOT REVISION + TEST</h2>
+  <p class="hero-sub">Every important concept, formula, difference table, and numerical — explained in the simplest words possible. Built for the exam that's days away.</p>
+  <div class="hero-stats">
+    <div class="stat-box"><div class="num">11</div><div class="label">Chapters</div></div>
+    <div class="stat-box"><div class="num">100+</div><div class="label">Formulas</div></div>
+    <div class="stat-box"><div class="num">50+</div><div class="label">Numericals</div></div>
+    <div class="stat-box"><div class="num">1</div><div class="label">Guess Paper</div></div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="toc">
+  <a href="#ch15">CH15: Gravitation</a>
+  <a href="#ch16">CH16: Thermodynamics</a>
+  <a href="#ch17">CH17: Oscillations</a>
+  <a href="#ch18">CH18: Waves & Optics</a>
+  <a href="#ch19">CH19: Electrostatics</a>
+  <a href="#ch20">CH20: AC Circuits</a>
+  <a href="#ch21">CH21: Modern Physics</a>
+  <a href="#ch22">CH22: Nuclear Physics</a>
+  <a href="#ch23">CH23: Cosmology</a>
+  <a href="#ch24">CH24: Earth's Climate</a>
+  <a href="#ch25">CH25: Medical Physics</a>
+  <a href="#test">📋 GUESS PAPER</a>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+<!-- ==========================================
+     CHAPTER 15 — GRAVITATION
+     ========================================== -->
+<section class="chapter" id="ch15">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 15</span>
+    <h2 class="chapter-title">Gravitation</h2>
+    <span class="stars">★★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+    
+    <div class="concept">
+      <h4>Gravitational Field</h4>
+      <p>Imagine every massive object (like Earth) creates an invisible "pulling zone" around it. That zone is the gravitational field. Any other mass placed in that zone gets pulled towards the center.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Gravitational Field Strength (g)</h4>
+      <p>How strong is the pull at a specific point? That's g. On Earth's surface, g = 9.8 m/s². The further you go from Earth, the weaker g gets. g is NOT constant in space — it changes with distance.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Gravitational Potential (φ)</h4>
+      <p>Think of it as the "energy per kg" needed to bring a 1 kg mass from infinity (very far away) to that point. It's always NEGATIVE because gravity does the work FOR you (you don't need to spend energy — gravity pulls you in). The value gets less negative as you move farther away.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Gravitational Potential Energy (Ep)</h4>
+      <p>This is the total energy of a mass m at a point in a gravitational field. It = mass × potential. Also always negative. At infinity, Ep = 0. Closer to Earth, Ep is a bigger negative number.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Geostationary Satellites — 4 Key Facts to Memorize</h4>
+      <ul>
+        <li>Orbit period = exactly 24 hours (same as Earth's rotation)</li>
+        <li>Always above the same point on Earth's surface</li>
+        <li>Orbit is directly above the equator</li>
+        <li>Move from West to East (same direction as Earth's rotation)</li>
+        <li>Height above surface ≈ 36,000 km (radius ≈ 42,300 km from Earth's center)</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Why g is approximately constant near Earth's surface</h4>
+      <p>Earth's radius is about 6400 km. If you go up by 1 km or even 10 km — that's tiny compared to 6400 km. So 'r' barely changes, meaning g = GM/r² barely changes. That's why we treat g as constant near the surface.</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Newton's Law of Gravitation</div>
+      <div class="f-eq">F = Gm₁m₂ / r²</div>
+      <div class="f-note">Force between two point masses</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Gravitational Field Strength</div>
+      <div class="f-eq">g = GM / r²</div>
+      <div class="f-note">At distance r from mass M</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Gravitational Potential</div>
+      <div class="f-eq">φ = −GM / r</div>
+      <div class="f-note">Always negative! Work done per unit mass</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Gravitational Potential Energy</div>
+      <div class="f-eq">Ep = −GMm / r</div>
+      <div class="f-note">Always negative!</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Orbital Speed</div>
+      <div class="f-eq">v = √(GM/r)</div>
+      <div class="f-note">From: Gravity = Centripetal force</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Orbital Period</div>
+      <div class="f-eq">T² = (4π²/GM) r³</div>
+      <div class="f-note">Kepler's 3rd Law derivation</div>
+    </div>
+  </div>
+
+  <div class="tip-box">When distance is doubled, gravitational force becomes 1/4. When distance is halved, force becomes 4 times. This is the inverse square law!</div>
+  <div class="warn-box">φ = −GM/r derivation is a top 4-star long question. Practice writing it from scratch with all steps.</div>
+
+  <!-- Numericals -->
+  <div class="card">
+    <div class="card-title">Numerical — How to Solve</div>
+
+    <div class="numerical">
+      <div class="n-tag">Numerical Type 1</div>
+      <div class="n-q">Find the orbital speed of a satellite orbiting Earth at altitude equal to Earth's radius. (R_E = 6.4×10⁶ m, M_E = 6×10²⁴ kg, G = 6.67×10⁻¹¹)</div>
+      <div class="n-step">Step 1: Total radius r = R_E + altitude = 6.4×10⁶ + 6.4×10⁶ = 12.8×10⁶ m</div>
+      <div class="n-step">Step 2: Use v = √(GM/r)</div>
+      <div class="n-step">Step 3: v = √(6.67×10⁻¹¹ × 6×10²⁴ / 12.8×10⁶)</div>
+      <div class="n-step">Step 4: v = √(3.126×10⁷) = 5591 m/s ≈ 5.6 km/s</div>
+      <div class="n-ans">✓ Answer: v ≈ 5.6 km/s</div>
+    </div>
+
+    <div class="numerical">
+      <div class="n-tag">Numerical Type 2</div>
+      <div class="n-q">Calculate gravitational potential at Earth's surface. (M=6×10²⁴ kg, R=6.4×10⁶ m)</div>
+      <div class="n-step">Step 1: φ = −GM/R</div>
+      <div class="n-step">Step 2: φ = −(6.67×10⁻¹¹ × 6×10²⁴) / 6.4×10⁶</div>
+      <div class="n-step">Step 3: φ = −4×10¹⁴ / 6.4×10⁶</div>
+      <div class="n-ans">✓ Answer: φ ≈ −6.25×10⁷ J/kg</div>
+    </div>
+
+    <div class="numerical">
+      <div class="n-tag">Numerical Type 3 — Variation of g</div>
+      <div class="n-q">At what height above Earth's surface does g reduce to g/4? (R = 6.4×10⁶ m)</div>
+      <div class="n-step">Step 1: g_h = GM/(R+h)² = g/4 means (R+h)² = 4R²</div>
+      <div class="n-step">Step 2: R+h = 2R → h = R = 6.4×10⁶ m</div>
+      <div class="n-ans">✓ Answer: h = R = 6400 km above surface</div>
+    </div>
+  </div>
+
+  <!-- Cheatsheet -->
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 15 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">F doubles when</div><div class="cs-val">mass doubles</div></div>
+      <div class="cs-item"><div class="cs-label">F becomes 4× when</div><div class="cs-val">r is halved</div></div>
+      <div class="cs-item"><div class="cs-label">g at surface</div><div class="cs-val">= GM/R²</div></div>
+      <div class="cs-item"><div class="cs-label">Potential always</div><div class="cs-val">NEGATIVE</div></div>
+      <div class="cs-item"><div class="cs-label">Geo-sat period</div><div class="cs-val">24 hours</div></div>
+      <div class="cs-item"><div class="cs-label">Geo-sat orbit</div><div class="cs-val">Above equator</div></div>
+      <div class="cs-item"><div class="cs-label">G value</div><div class="cs-val">6.67×10⁻¹¹</div></div>
+      <div class="cs-item"><div class="cs-label">Orbital speed</div><div class="cs-val">√(GM/r)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 16 — THERMODYNAMICS
+     ========================================== -->
+<section class="chapter" id="ch16">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 16</span>
+    <h2 class="chapter-title">Statistical Mechanics & Thermodynamics</h2>
+    <span class="stars">★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>How Gas Molecules Create Pressure</h4>
+      <p>Imagine millions of tiny balls bouncing around inside a box. Every time they hit the wall, they give the wall a tiny push. Billions of these pushes every second create PRESSURE. More molecules = more hits = more pressure. Hotter gas = molecules move faster = harder hits = higher pressure.</p>
+    </div>
+
+    <div class="concept">
+      <h4>RMS Speed (Root Mean Square Speed)</h4>
+      <p>Molecules don't all move at the same speed. Some are fast, some are slow. RMS speed is a special "average" that we calculate by: squaring all speeds, finding the average, then taking the square root. It gives us the most useful average for calculations.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Average Translational Kinetic Energy</h4>
+      <p>Every molecule in a gas has kinetic energy from moving around (translating). The average KE per molecule = (3/2)kT. This tells us: temperature IS the average kinetic energy of molecules. Hotter = molecules moving faster = higher KE.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Key Relation: Pressure and KE</h4>
+      <p>Pressure = (2/3) × (N/V) × (average KE per molecule). So pressure is directly proportional to the average kinetic energy of molecules.</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Kinetic Theory Pressure</div>
+      <div class="f-eq">pV = Nm/3 × ⟨c²⟩</div>
+      <div class="f-note">N=molecules, m=mass of one, ⟨c²⟩=mean square speed</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">RMS Speed</div>
+      <div class="f-eq">c_rms = √(3kT/m)</div>
+      <div class="f-note">k=Boltzmann const, T=temp in Kelvin, m=mass per molecule</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Average KE per molecule</div>
+      <div class="f-eq">⟨KE⟩ = 3/2 × kT</div>
+      <div class="f-note">k = 1.38×10⁻²³ J/K</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Ideal Gas Law</div>
+      <div class="f-eq">pV = nRT</div>
+      <div class="f-note">n=moles, R=8.31 J/mol·K</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Pressure in terms of KE</div>
+      <div class="f-eq">p = 2/3 × N/V × ⟨KE⟩</div>
+      <div class="f-note">High probability short question!</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Also: c_rms</div>
+      <div class="f-eq">c_rms = √(3RT/M)</div>
+      <div class="f-note">M = molar mass in kg/mol</div>
+    </div>
+  </div>
+
+  <div class="warn-box">The long question derivation: "Derive pV = Nm/3 × ⟨c²⟩" — this comes up when the paper is difficult. Know the 1D → 3D extension step!</div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — RMS Speed</div>
+    <div class="n-q">Find rms speed of oxygen molecules at T = 300K. (M = 32×10⁻³ kg/mol, R = 8.31 J/mol·K)</div>
+    <div class="n-step">Step 1: c_rms = √(3RT/M)</div>
+    <div class="n-step">Step 2: = √(3 × 8.31 × 300 / 32×10⁻³)</div>
+    <div class="n-step">Step 3: = √(7479 / 0.032) = √(233,718)</div>
+    <div class="n-ans">✓ Answer: c_rms ≈ 483 m/s</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Pressure in terms of KE</div>
+    <div class="n-q">Find average translational KE of a gas molecule at T = 400K</div>
+    <div class="n-step">Step 1: KE = (3/2) kT</div>
+    <div class="n-step">Step 2: = (3/2) × 1.38×10⁻²³ × 400</div>
+    <div class="n-step">Step 3: = 1.5 × 5.52×10⁻²¹</div>
+    <div class="n-ans">✓ Answer: KE = 8.28×10⁻²¹ J</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 16 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Temperature ↑ means</div><div class="cs-val">KE ↑, speed ↑</div></div>
+      <div class="cs-item"><div class="cs-label">Avg KE formula</div><div class="cs-val">(3/2)kT</div></div>
+      <div class="cs-item"><div class="cs-label">k value</div><div class="cs-val">1.38×10⁻²³ J/K</div></div>
+      <div class="cs-item"><div class="cs-label">R value</div><div class="cs-val">8.31 J/mol·K</div></div>
+      <div class="cs-item"><div class="cs-label">RMS ∝</div><div class="cs-val">√T</div></div>
+      <div class="cs-item"><div class="cs-label">Lighter gas has</div><div class="cs-val">Higher rms speed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 17 — OSCILLATIONS (SHM)
+     ========================================== -->
+<section class="chapter" id="ch17">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 17</span>
+    <h2 class="chapter-title">Simple Harmonic Motion (SHM)</h2>
+    <span class="stars">★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>What is SHM?</h4>
+      <p>When an object moves back and forth around a fixed point, and the pulling force always points TOWARD that center point AND is proportional to how far the object is from center — that's SHM. Think of a swing, a spring, a pendulum.</p>
+      <p><strong>Key condition:</strong> a = −ω²x (acceleration is opposite to displacement)</p>
+    </div>
+
+    <div class="concept">
+      <h4>Key Terms Explained Simply</h4>
+      <ul>
+        <li><strong>Amplitude (x₀):</strong> Maximum distance from center. How far it goes.</li>
+        <li><strong>Period (T):</strong> Time for ONE complete back-and-forth. In seconds.</li>
+        <li><strong>Frequency (f):</strong> How many complete back-and-forths per second. f = 1/T</li>
+        <li><strong>Angular Frequency (ω):</strong> ω = 2πf. Used in all SHM equations.</li>
+        <li><strong>Phase difference:</strong> How "out of step" two oscillations are.</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Energy in SHM — The Beautiful Swap</h4>
+      <p>Energy constantly switches between KE and PE. At the center: ALL KE, ZERO PE. At the ends (maximum displacement): ALL PE, ZERO KE. Total energy stays constant throughout — it's just the type that changes!</p>
+      <p>Total Energy = ½mω²x₀² (depends on amplitude squared)</p>
+    </div>
+
+    <div class="concept">
+      <h4>Damping — 3 Types</h4>
+      <ul>
+        <li><strong>Light damping:</strong> Oscillates but slowly dies down (e.g., a swing with air resistance)</li>
+        <li><strong>Critical damping:</strong> Returns to equilibrium as FAST as possible WITHOUT oscillating (e.g., car door closing)</li>
+        <li><strong>Heavy damping:</strong> Returns to equilibrium very slowly, no oscillation (e.g., door in thick oil)</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Resonance</h4>
+      <p>When you push a swing at exactly the RIGHT time (at its natural frequency), it swings higher and higher. That's resonance. Maximum amplitude occurs when driving frequency = natural frequency.</p>
+      <p><strong>Useful:</strong> Microwave ovens (water molecules resonate), radio tuning, MRI machines</p>
+      <p><strong>Dangerous:</strong> Bridges (Tacoma Narrows Bridge collapsed!), airplane wings</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">SHM Definition</div>
+      <div class="f-eq">a = −ω²x</div>
+      <div class="f-note">Acceleration ∝ displacement, opposite direction</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Period</div>
+      <div class="f-eq">T = 2π/ω = 1/f</div>
+      <div class="f-note">In seconds</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Velocity in SHM</div>
+      <div class="f-eq">v = ±ω√(x₀²−x²)</div>
+      <div class="f-note">Max when x=0: v_max = ωx₀</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Velocity (time form)</div>
+      <div class="f-eq">v = v₀cos(ωt)</div>
+      <div class="f-note">v₀ = maximum velocity</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Total Energy</div>
+      <div class="f-eq">E = ½mω²x₀²</div>
+      <div class="f-note">Constant! Depends on x₀²</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Spring Period</div>
+      <div class="f-eq">T = 2π√(m/k)</div>
+      <div class="f-note">k = spring constant</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Pendulum Period</div>
+      <div class="f-eq">T = 2π√(L/g)</div>
+      <div class="f-note">Only for small angles!</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">ω formula</div>
+      <div class="f-eq">ω = 2πf = 2π/T</div>
+      <div class="f-note">Angular frequency in rad/s</div>
+    </div>
+  </div>
+
+  <!-- Difference Table -->
+  <div class="card">
+    <div class="card-title">Difference: Free vs Forced vs Resonance Oscillations</div>
+    <table class="diff-table">
+      <tr>
+        <th>Feature</th>
+        <th>Free Oscillation</th>
+        <th>Forced Oscillation</th>
+        <th>Resonance</th>
+      </tr>
+      <tr>
+        <td>What drives it?</td>
+        <td>Initial push, nothing else</td>
+        <td>External periodic force</td>
+        <td>External force at natural freq</td>
+      </tr>
+      <tr>
+        <td>Frequency</td>
+        <td>Natural frequency (f₀)</td>
+        <td>Driving frequency (f_d)</td>
+        <td>f_d = f₀</td>
+      </tr>
+      <tr>
+        <td>Amplitude</td>
+        <td>Constant (no damping)</td>
+        <td>Depends on f_d</td>
+        <td>Maximum amplitude</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Pendulum after single push</td>
+        <td>Child on swing being pushed randomly</td>
+        <td>Child pushed at perfect timing</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Difference Table 2 -->
+  <div class="card">
+    <div class="card-title">Difference: Light vs Critical vs Heavy Damping</div>
+    <table class="diff-table">
+      <tr>
+        <th>Type</th>
+        <th>What happens</th>
+        <th>Graph shape</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td>Light Damping</td>
+        <td>Oscillates but amplitude slowly decreases</td>
+        <td>Decaying wave</td>
+        <td>Pendulum in air</td>
+      </tr>
+      <tr>
+        <td>Critical Damping</td>
+        <td>Returns to zero FASTEST, no oscillation</td>
+        <td>Exponential decay, no wiggle</td>
+        <td>Car suspension, galvanometer</td>
+      </tr>
+      <tr>
+        <td>Heavy Damping</td>
+        <td>Returns to zero very slowly, no oscillation</td>
+        <td>Very slow exponential decay</td>
+        <td>Door closer in thick fluid</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — SHM Energy</div>
+    <div class="n-q">A 0.025 kg mass on a spring has amplitude 0.10 m and period 1.57s. Find: (a) ω (b) Total Energy</div>
+    <div class="n-step">Step 1: ω = 2π/T = 2π/1.57 = 4 rad/s</div>
+    <div class="n-step">Step 2: E = ½mω²x₀² = ½ × 0.025 × 16 × 0.01</div>
+    <div class="n-step">Step 3: E = ½ × 0.025 × 16 × 0.01 = 0.002 J</div>
+    <div class="n-ans">✓ ω = 4 rad/s, E = 2×10⁻³ J</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Spring System</div>
+    <div class="n-q">An 800g mass on spring with restoring force 60N at x=0.30m. Find ω, and velocity at x=12cm.</div>
+    <div class="n-step">Step 1: k = F/x = 60/0.30 = 200 N/m</div>
+    <div class="n-step">Step 2: ω = √(k/m) = √(200/0.8) = √250 = 15.8 rad/s</div>
+    <div class="n-step">Step 3: v = ω√(x₀²−x²) = 15.8 × √(0.09−0.0144)</div>
+    <div class="n-step">Step 4: v = 15.8 × √0.0756 = 15.8 × 0.275</div>
+    <div class="n-ans">✓ ω = 15.8 rad/s, v ≈ 4.34 m/s</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 17 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">At center (x=0)</div><div class="cs-val">Max v, Min a, Min PE</div></div>
+      <div class="cs-item"><div class="cs-label">At ends (x=x₀)</div><div class="cs-val">Min v=0, Max a, Max PE</div></div>
+      <div class="cs-item"><div class="cs-label">Total energy ∝</div><div class="cs-val">x₀² (amplitude²)</div></div>
+      <div class="cs-item"><div class="cs-label">Critical damping</div><div class="cs-val">Fastest return, no oscillation</div></div>
+      <div class="cs-item"><div class="cs-label">Resonance condition</div><div class="cs-val">f_drive = f_natural</div></div>
+      <div class="cs-item"><div class="cs-label">SHM condition</div><div class="cs-val">a = -ω²x</div></div>
+      <div class="cs-item"><div class="cs-label">Spring: T depends on</div><div class="cs-val">m and k ONLY</div></div>
+      <div class="cs-item"><div class="cs-label">Pendulum: T depends on</div><div class="cs-val">L and g ONLY</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 18 — WAVES & OPTICS
+     ========================================== -->
+<section class="chapter" id="ch18">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 18</span>
+    <h2 class="chapter-title">Waves & Optics — Diffraction & Interference</h2>
+    <span class="stars">★★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>What is Interference?</h4>
+      <p>When two waves meet, they add up. If both waves push in the SAME direction at the same time → Constructive Interference (bright fringe, bigger wave). If one pushes UP while the other pushes DOWN → Destructive Interference (dark fringe, waves cancel).</p>
+    </div>
+
+    <div class="concept">
+      <h4>Conditions for Interference Fringes (3 must-know)</h4>
+      <ul>
+        <li>Sources must be COHERENT (same frequency, constant phase difference)</li>
+        <li>Sources must be MONOCHROMATIC (same wavelength/colour)</li>
+        <li>Slit separation (d) must be comparable to wavelength</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Young's Double Slit — What You See</h4>
+      <p>You see alternating bright and dark bands (fringes) on a screen. Bright = constructive. Dark = destructive. The bands are evenly spaced. Fringe spacing Δy = λL/d. Bigger wavelength = wider fringes. Bigger slit separation = narrower fringes.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Diffraction Grating</h4>
+      <p>A diffraction grating has thousands of slits very close together. It separates light into its colors (spectrum). The formula d sin θ = nλ tells you at what angle a particular color appears. n is the "order" (1st order, 2nd order, etc.).</p>
+    </div>
+
+    <div class="concept">
+      <h4>Path Difference Rules</h4>
+      <ul>
+        <li>Constructive interference: path difference = 0, λ, 2λ, 3λ... (whole number × λ)</li>
+        <li>Destructive interference: path difference = λ/2, 3λ/2, 5λ/2... (half odd number × λ)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Fringe Spacing (Young's)</div>
+      <div class="f-eq">Δy = λL / d</div>
+      <div class="f-note">λ=wavelength, L=dist to screen, d=slit sep</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Diffraction Grating</div>
+      <div class="f-eq">d sin θ = nλ</div>
+      <div class="f-note">n = order (1,2,3...), d = grating spacing</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Constructive Path Diff</div>
+      <div class="f-eq">Δpath = nλ</div>
+      <div class="f-note">n = 0, 1, 2, 3...</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Destructive Path Diff</div>
+      <div class="f-eq">Δpath = (n+½)λ</div>
+      <div class="f-note">n = 0, 1, 2, 3...</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Grating spacing d</div>
+      <div class="f-eq">d = 1 / (lines per m)</div>
+      <div class="f-note">e.g., 500 lines/mm → d = 2×10⁻⁶ m</div>
+    </div>
+  </div>
+
+  <div class="tip-box">If 5000 lines per cm → lines per m = 5×10⁵ → d = 1/5×10⁵ = 2×10⁻⁶ m. Always convert lines to per meter first!</div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Young's Double Slit</div>
+    <div class="n-q">Fringe spacing between central max and 1st minima is 2mm. Light wavelength = 500nm, screen distance = 1m. Find slit separation.</div>
+    <div class="n-step">Step 1: Δy = λL/d → d = λL/Δy</div>
+    <div class="n-step">Step 2: d = (500×10⁻⁹ × 1) / (2×10⁻³)</div>
+    <div class="n-step">Step 3: d = 500×10⁻⁹ / 2×10⁻³ = 2.5×10⁻⁴ m</div>
+    <div class="n-ans">✓ Answer: d = 0.25 mm</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Diffraction Grating</div>
+    <div class="n-q">Light of wavelength 550nm falls on grating with 5000 lines/cm. Find angle for 2nd order maximum.</div>
+    <div class="n-step">Step 1: d = 1/500000 m = 2×10⁻⁶ m (convert: 5000 lines/cm = 500,000 lines/m)</div>
+    <div class="n-step">Step 2: d sinθ = nλ → sinθ = nλ/d = (2 × 550×10⁻⁹) / 2×10⁻⁶</div>
+    <div class="n-step">Step 3: sinθ = 1100×10⁻⁹ / 2×10⁻⁶ = 0.55</div>
+    <div class="n-ans">✓ θ = sin⁻¹(0.55) ≈ 33.4°</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 18 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Bright fringe = </div><div class="cs-val">Constructive interference</div></div>
+      <div class="cs-item"><div class="cs-label">Dark fringe = </div><div class="cs-val">Destructive interference</div></div>
+      <div class="cs-item"><div class="cs-label">Δy bigger when</div><div class="cs-val">λ↑ or L↑ or d↓</div></div>
+      <div class="cs-item"><div class="cs-label">Coherent means</div><div class="cs-val">Same freq, constant phase</div></div>
+      <div class="cs-item"><div class="cs-label">n=0 is</div><div class="cs-val">Central bright (zero order)</div></div>
+      <div class="cs-item"><div class="cs-label">Grating separates</div><div class="cs-val">White light into colors</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 19 — ELECTROSTATICS
+     ========================================== -->
+<section class="chapter" id="ch19">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 19</span>
+    <h2 class="chapter-title">Electric Potential & Capacitors</h2>
+    <span class="stars">★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>Electric Potential (V)</h4>
+      <p>How much work (energy) is needed to bring a +1 Coulomb charge from far away (infinity) to a point — that's the electric potential at that point. Measured in Volts (V). The potential around a positive charge is positive; around a negative charge it's negative.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Electric Field = Negative of Potential Gradient</h4>
+      <p>E = −dV/dr. This means: where potential changes fast → strong field. Where potential is constant (equipotential) → field does NO work. The field always points from high potential to low potential (downhill for potential).</p>
+    </div>
+
+    <div class="concept">
+      <h4>Capacitor — What It Does</h4>
+      <p>A capacitor stores electric charge (and therefore energy) between two parallel plates. Capacitance C tells you how much charge it stores per volt. Q = CV. A bigger plate area, or smaller gap between plates, or a dielectric between plates — all increase capacitance.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Capacitors in Series vs Parallel</h4>
+      <ul>
+        <li><strong>Series:</strong> 1/C_total = 1/C₁ + 1/C₂ + ... (total capacitance is LESS than smallest)</li>
+        <li><strong>Parallel:</strong> C_total = C₁ + C₂ + ... (total capacitance is the SUM)</li>
+        <li>This is the OPPOSITE of resistors! Capacitors in series work like resistors in parallel and vice versa.</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Charging & Discharging Capacitor</h4>
+      <p>When a capacitor charges through a resistor: it doesn't charge instantly. It starts fast and slows down. Time constant τ = RC tells you how long this takes. After time τ, capacitor is about 63% charged. After 5τ, it's essentially fully charged.</p>
+      <p>When discharging: Q = Q₀ × e^(−t/RC). The charge decays exponentially.</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Electric Potential</div>
+      <div class="f-eq">V = q / (4πε₀r)</div>
+      <div class="f-note">ε₀ = 8.85×10⁻¹² F/m</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Electric Potential Energy</div>
+      <div class="f-eq">Ep = Qq / (4πε₀r)</div>
+      <div class="f-note">Work done to assemble charges</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">E and V relation</div>
+      <div class="f-eq">E = −dV/dr</div>
+      <div class="f-note">E = V/d (for uniform field)</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Capacitance</div>
+      <div class="f-eq">C = Q/V</div>
+      <div class="f-note">Units: Farad (F)</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Parallel Plate Capacitor</div>
+      <div class="f-eq">C = ε₀A/d</div>
+      <div class="f-note">A=area, d=separation</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Energy in Capacitor</div>
+      <div class="f-eq">E = ½QV = ½CV²</div>
+      <div class="f-note">Stored energy in joules</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Time Constant</div>
+      <div class="f-eq">τ = RC</div>
+      <div class="f-note">In seconds</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Discharge equation</div>
+      <div class="f-eq">x = x₀ e^(−t/RC)</div>
+      <div class="f-note">x = Q, V, or I</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Difference: Capacitors in Series vs Parallel</div>
+    <table class="diff-table">
+      <tr>
+        <th>Property</th>
+        <th>Series</th>
+        <th>Parallel</th>
+      </tr>
+      <tr>
+        <td>Formula</td>
+        <td>1/C = 1/C₁ + 1/C₂</td>
+        <td>C = C₁ + C₂</td>
+      </tr>
+      <tr>
+        <td>Total C compared to individual</td>
+        <td>Less than smallest C</td>
+        <td>Greater than largest C</td>
+      </tr>
+      <tr>
+        <td>Voltage across each</td>
+        <td>Different (shared)</td>
+        <td>Same (equal to supply)</td>
+      </tr>
+      <tr>
+        <td>Charge on each</td>
+        <td>Same charge on each</td>
+        <td>Different (depends on C)</td>
+      </tr>
+      <tr>
+        <td>Similar to resistors...</td>
+        <td>...in PARALLEL</td>
+        <td>...in SERIES</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Capacitor Energy</div>
+    <div class="n-q">A 50μF capacitor is charged to 100V. Find energy stored.</div>
+    <div class="n-step">Step 1: E = ½CV² = ½ × 50×10⁻⁶ × (100)²</div>
+    <div class="n-step">Step 2: E = ½ × 50×10⁻⁶ × 10000 = ½ × 0.5 = 0.25 J</div>
+    <div class="n-ans">✓ Answer: E = 0.25 J</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Electric Potential at a point</div>
+    <div class="n-q">Find electric potential 1m from a +2μC point charge.</div>
+    <div class="n-step">Step 1: V = q/(4πε₀r) = (9×10⁹ × 2×10⁻⁶) / 1</div>
+    <div class="n-step">Note: 1/(4πε₀) = 9×10⁹ N·m²/C²</div>
+    <div class="n-step">Step 2: V = 18000 / 1 = 18000 V</div>
+    <div class="n-ans">✓ Answer: V = 18 kV</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 19 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">1/(4πε₀)</div><div class="cs-val">= 9×10⁹</div></div>
+      <div class="cs-item"><div class="cs-label">Equipotential surface</div><div class="cs-val">E does zero work</div></div>
+      <div class="cs-item"><div class="cs-label">C increases when</div><div class="cs-val">A↑, d↓, dielectric added</div></div>
+      <div class="cs-item"><div class="cs-label">Energy stored</div><div class="cs-val">½CV²</div></div>
+      <div class="cs-item"><div class="cs-label">τ = RC means</div><div class="cs-val">After τ sec, 63% charged</div></div>
+      <div class="cs-item"><div class="cs-label">Capacitors in household</div><div class="cs-val">Flash guns, fans, rectifiers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 20 — ALTERNATING CURRENT
+     ========================================== -->
+<section class="chapter" id="ch20">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 20</span>
+    <h2 class="chapter-title">Alternating Current (AC Circuits)</h2>
+    <span class="stars">★★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>AC vs DC</h4>
+      <p>DC (direct current) flows in one direction only. AC alternates — it flows one way, then reverses, then flows again. In Pakistan, supply is 220V, 50Hz — meaning it reverses 50 times per second.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Peak vs RMS Value</h4>
+      <p>Peak value (V₀ or I₀) is the maximum value. But we can't use peak for power calculations. RMS (root mean square) is the "effective" value — it's what gives the same heating effect as the equivalent DC. V_rms = V₀/√2 ≈ 0.707 × V₀.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Half Wave Rectification</h4>
+      <p>Uses ONE diode. Only lets one half (e.g., positive half) of the AC wave pass through. The output is pulses — positive pulses only, with gaps. Output frequency = same as input frequency.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Full Wave (Bridge) Rectification</h4>
+      <p>Uses FOUR diodes arranged in a diamond/bridge. Both halves of the AC wave are used. During positive half: 2 diodes conduct. During negative half: other 2 diodes conduct. Output: all positive pulses, no gaps. Output frequency = TWICE the input frequency.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Smoothing Capacitor</h4>
+      <p>After rectification, the output is still "bumpy" (pulsating DC). A capacitor connected in parallel smooths this out. It charges up during peaks, and when voltage drops, it discharges to fill the gap. Result: nearly smooth DC. Larger C = smoother output.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Reactance — Resistance in AC circuits</h4>
+      <p>In AC, capacitors and inductors "resist" current but differently from resistors. Capacitive reactance X_C = 1/(2πfC) — DECREASES with frequency. Inductive reactance X_L = 2πfL — INCREASES with frequency.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Impedance</h4>
+      <p>In an AC circuit with R, L, and C all together, the total opposition to current is called Impedance (Z). It's the vector sum of resistance and reactances: Z = √(R² + (X_L − X_C)²)</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">AC Equation</div>
+      <div class="f-eq">x = x₀ sin(ωt)</div>
+      <div class="f-note">x can be V or I</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">RMS Values</div>
+      <div class="f-eq">V_rms = V₀/√2</div>
+      <div class="f-note">Same for I: I_rms = I₀/√2</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Mean Power</div>
+      <div class="f-eq">P = ½ × P_max = V_rms × I_rms</div>
+      <div class="f-note">For resistive load only</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Capacitive Reactance</div>
+      <div class="f-eq">X_C = 1/(2πfC)</div>
+      <div class="f-note">Units: Ohms (Ω)</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Inductive Reactance</div>
+      <div class="f-eq">X_L = 2πfL</div>
+      <div class="f-note">Units: Ohms (Ω)</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Impedance</div>
+      <div class="f-eq">Z = √(R² + (X_L−X_C)²)</div>
+      <div class="f-note">Total AC opposition</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Mutual Inductance</div>
+      <div class="f-eq">EMF = −M × dI/dt</div>
+      <div class="f-note">Unit: Henry (H)</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Self Inductance</div>
+      <div class="f-eq">EMF = −L × dI/dt</div>
+      <div class="f-note">Unit: Henry (H)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Difference: Half Wave vs Full Wave Rectification</div>
+    <table class="diff-table">
+      <tr>
+        <th>Feature</th>
+        <th>Half Wave</th>
+        <th>Full Wave (Bridge)</th>
+      </tr>
+      <tr>
+        <td>Diodes used</td>
+        <td>1 diode</td>
+        <td>4 diodes</td>
+      </tr>
+      <tr>
+        <td>Output</td>
+        <td>Positive pulses only (gaps present)</td>
+        <td>All pulses positive (no gaps)</td>
+      </tr>
+      <tr>
+        <td>Efficiency</td>
+        <td>Low (half the wave wasted)</td>
+        <td>High (full wave used)</td>
+      </tr>
+      <tr>
+        <td>Output frequency</td>
+        <td>Same as input (50Hz)</td>
+        <td>Double input (100Hz)</td>
+      </tr>
+      <tr>
+        <td>Smoothing needed</td>
+        <td>More smoothing needed</td>
+        <td>Easier to smooth</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Capacitive Reactance</div>
+    <div class="n-q">AC voltage across 0.5μF capacitor is 16sin(2×10³t)V. Find capacitive reactance and peak current.</div>
+    <div class="n-step">Step 1: ω = 2×10³ rad/s → f = ω/2π = 2000/2π ≈ 318 Hz</div>
+    <div class="n-step">Step 2: X_C = 1/(2πfC) = 1/(ω×C) = 1/(2×10³ × 0.5×10⁻⁶) = 1/10⁻³ = 1000 Ω</div>
+    <div class="n-step">Step 3: I₀ = V₀/X_C = 16/1000 = 0.016 A = 16 mA</div>
+    <div class="n-ans">✓ X_C = 1000 Ω, I₀ = 16 mA</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 20 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">V_rms = </div><div class="cs-val">V₀ ÷ √2 = 0.707V₀</div></div>
+      <div class="cs-item"><div class="cs-label">Bridge rectifier</div><div class="cs-val">4 diodes, full wave</div></div>
+      <div class="cs-item"><div class="cs-label">X_C ↑ when</div><div class="cs-val">f↓ or C↓</div></div>
+      <div class="cs-item"><div class="cs-label">X_L ↑ when</div><div class="cs-val">f↑ or L↑</div></div>
+      <div class="cs-item"><div class="cs-label">Choke = </div><div class="cs-val">Inductor in AC (high X_L)</div></div>
+      <div class="cs-item"><div class="cs-label">In capacitor: V</div><div class="cs-val">lags I by 90°</div></div>
+      <div class="cs-item"><div class="cs-label">In inductor: V</div><div class="cs-val">leads I by 90°</div></div>
+      <div class="cs-item"><div class="cs-label">Mean power =</div><div class="cs-val">½ × peak power</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 21 — MODERN PHYSICS (QUANTUM)
+     ========================================== -->
+<section class="chapter" id="ch21">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 21</span>
+    <h2 class="chapter-title">Modern Physics — Quantum Physics</h2>
+    <span class="stars">★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>Photoelectric Effect</h4>
+      <p>When light hits a metal surface, electrons can be ejected. BUT this only happens if the light frequency is above a threshold frequency (f₀). Below f₀, NO electrons come out no matter how bright the light is. Above f₀, electrons come out immediately.</p>
+      <p>This proved light comes in packets (photons), not continuous waves. Einstein explained this — it was a revolution!</p>
+    </div>
+
+    <div class="concept">
+      <h4>Key Facts About Photoelectric Effect</h4>
+      <ul>
+        <li>Work function (φ) = minimum energy needed to free an electron from metal = hf₀</li>
+        <li>Max KE of electron = hf − φ (energy left after escaping)</li>
+        <li>Increasing intensity = more photons = more electrons (but same max KE)</li>
+        <li>Increasing frequency = higher energy photons = higher max KE</li>
+        <li>Max KE is INDEPENDENT of intensity</li>
+        <li>Photoelectric current IS proportional to intensity</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>De Broglie Wavelength — Particles as Waves</h4>
+      <p>Every moving particle has a wavelength! λ = h/p = h/(mv). So an electron moving fast has a very tiny wavelength. This is why electron diffraction works — electrons can interfere like waves. This was a shock — we thought only light was a wave!</p>
+    </div>
+
+    <div class="concept">
+      <h4>Compton Effect</h4>
+      <p>When an X-ray photon hits an electron, the photon bounces off and its wavelength INCREASES (it loses energy). The electron recoils. This proved photons have MOMENTUM. It shows light behaves as a particle in this situation.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Heisenberg's Uncertainty Principle</h4>
+      <p>You CANNOT know both the position AND momentum of a particle exactly at the same time. The more precisely you know position, the less precisely you know momentum (and vice versa). This is not a measurement problem — it's a fundamental feature of the universe!</p>
+      <p>Δx × Δp ≥ h/(4π)</p>
+      <p>If Δx = 0 (exact position), then Δp = ∞ (momentum completely unknown). That's from the model paper MCQ!</p>
+    </div>
+
+    <div class="concept">
+      <h4>Pair Production & Annihilation</h4>
+      <ul>
+        <li><strong>Pair Production:</strong> A photon (gamma ray) of enough energy can create a particle-antiparticle pair (electron + positron). Energy → Mass. Needs E ≥ 1.02 MeV.</li>
+        <li><strong>Pair Annihilation:</strong> When an electron meets a positron, they destroy each other and produce 2 gamma ray photons going in OPPOSITE directions. Mass → Energy. This is used in PET scans!</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Line Spectra — Emission and Absorption</h4>
+      <ul>
+        <li><strong>Emission spectrum:</strong> Hot gas emits specific colors (bright lines on dark background) — when electron jumps DOWN in energy level, emits photon of energy hf = ΔE</li>
+        <li><strong>Absorption spectrum:</strong> White light through cool gas — specific colors absorbed (dark lines on colored background) — electron jumps UP</li>
+        <li>Each element has unique spectral "fingerprint" → used to identify elements in stars!</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Electron Microscope</h4>
+      <p>Uses electrons instead of light. Electrons at high speed have very tiny wavelength (smaller than visible light wavelength). Smaller wavelength = higher resolution = can see smaller details. This is why electron microscopes can see individual atoms!</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Photon Energy</div>
+      <div class="f-eq">E = hf = hc/λ</div>
+      <div class="f-note">h = 6.63×10⁻³⁴ J·s</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Photoelectric Equation</div>
+      <div class="f-eq">hf = φ + ½mv²_max</div>
+      <div class="f-note">Einstein's photoelectric equation</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Work Function</div>
+      <div class="f-eq">φ = hf₀</div>
+      <div class="f-note">f₀ = threshold frequency</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">De Broglie Wavelength</div>
+      <div class="f-eq">λ = h/p = h/mv</div>
+      <div class="f-note">For any moving particle</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Photon Momentum</div>
+      <div class="f-eq">p = E/c = h/λ</div>
+      <div class="f-note">Light has momentum!</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Energy Level Transition</div>
+      <div class="f-eq">hf = ΔE = E₂ − E₁</div>
+      <div class="f-note">Energy of emitted photon</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Uncertainty Principle</div>
+      <div class="f-eq">Δx·Δp ≥ h/4π</div>
+      <div class="f-note">Can't know both exactly!</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Pair Production energy</div>
+      <div class="f-eq">E ≥ 2 × 0.511 MeV = 1.02 MeV</div>
+      <div class="f-note">Each electron/positron = 0.511 MeV</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Difference: Photoelectric Effect Evidence — Wave vs Particle</div>
+    <table class="diff-table">
+      <tr>
+        <th>Evidence for WAVE nature</th>
+        <th>Evidence for PARTICLE nature</th>
+      </tr>
+      <tr>
+        <td>Diffraction of light</td>
+        <td>Photoelectric effect</td>
+      </tr>
+      <tr>
+        <td>Interference (Young's experiment)</td>
+        <td>Compton Effect</td>
+      </tr>
+      <tr>
+        <td>Refraction and reflection</td>
+        <td>Photons have momentum (p = E/c)</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Photoelectric Effect</div>
+    <div class="n-q">Metal has work function φ = 4.2 eV. Light of wavelength 2000Å (2×10⁻⁷m) hits it. Find max KE of electrons.</div>
+    <div class="n-step">Step 1: E_photon = hc/λ = (6.63×10⁻³⁴ × 3×10⁸) / 2×10⁻⁷</div>
+    <div class="n-step">Step 2: E = 1.989×10⁻²⁵ / 2×10⁻⁷ = 9.945×10⁻¹⁹ J = 6.2 eV</div>
+    <div class="n-step">Step 3: Max KE = E − φ = 6.2 − 4.2 = 2.0 eV</div>
+    <div class="n-ans">✓ Answer: KE_max = 2.0 eV</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — De Broglie Wavelength</div>
+    <div class="n-q">An electron (m = 9.1×10⁻³¹ kg) moves at 2×10⁶ m/s. Find its de Broglie wavelength.</div>
+    <div class="n-step">Step 1: λ = h/(mv) = 6.63×10⁻³⁴ / (9.1×10⁻³¹ × 2×10⁶)</div>
+    <div class="n-step">Step 2: λ = 6.63×10⁻³⁴ / 1.82×10⁻²⁴</div>
+    <div class="n-ans">✓ Answer: λ ≈ 3.64×10⁻¹⁰ m = 0.364 nm</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Gamma Photon Energy</div>
+    <div class="n-q">Find energy of gamma photon with wavelength λ = 1Å = 10⁻¹⁰ m</div>
+    <div class="n-step">Step 1: E = hc/λ = (6.63×10⁻³⁴ × 3×10⁸) / 10⁻¹⁰</div>
+    <div class="n-step">Step 2: E = 1.989×10⁻²⁵ / 10⁻¹⁰ = 1.989×10⁻¹⁵ J</div>
+    <div class="n-step">Step 3: Convert to eV: E = 1.989×10⁻¹⁵ / 1.6×10⁻¹⁹ = 12,431 eV ≈ 12.4 keV</div>
+    <div class="n-ans">✓ Answer: E ≈ 12.4×10³ eV (matches Model Paper Q17!)</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 21 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">h value</div><div class="cs-val">6.63×10⁻³⁴ J·s</div></div>
+      <div class="cs-item"><div class="cs-label">1 eV =</div><div class="cs-val">1.6×10⁻¹⁹ J</div></div>
+      <div class="cs-item"><div class="cs-label">Threshold freq</div><div class="cs-val">φ = hf₀</div></div>
+      <div class="cs-item"><div class="cs-label">Intensity affects</div><div class="cs-val">NUMBER of electrons</div></div>
+      <div class="cs-item"><div class="cs-label">Frequency affects</div><div class="cs-val">MAX KE of electrons</div></div>
+      <div class="cs-item"><div class="cs-label">Pair production needs</div><div class="cs-val">≥ 1.02 MeV photon</div></div>
+      <div class="cs-item"><div class="cs-label">Annihilation produces</div><div class="cs-val">2 gamma photons, opposite</div></div>
+      <div class="cs-item"><div class="cs-label">Compton proves</div><div class="cs-val">Photons have momentum</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 22 — NUCLEAR PHYSICS
+     ========================================== -->
+<section class="chapter" id="ch22">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 22</span>
+    <h2 class="chapter-title">Nuclear Physics</h2>
+    <span class="stars">★★★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>Mass Defect and Binding Energy</h4>
+      <p>If you weigh the protons and neutrons separately, then weigh the nucleus — the nucleus is LIGHTER. The missing mass is called mass defect (Δm). This missing mass was converted into energy that holds the nucleus together — that's binding energy!</p>
+      <p>E = Δmc² (Einstein's famous equation)</p>
+    </div>
+
+    <div class="concept">
+      <h4>Binding Energy Per Nucleon Graph</h4>
+      <p>The graph of binding energy per nucleon vs nucleon number (A) is like a hill. Iron (Fe-56) is at the top — most stable. Elements lighter than iron can gain energy by FUSION (joining together). Elements heavier than iron can gain energy by FISSION (splitting apart).</p>
+    </div>
+
+    <div class="concept">
+      <h4>Nuclear Fission vs Fusion</h4>
+      <ul>
+        <li><strong>Fission:</strong> Heavy nucleus (like U-235) splits into two smaller nuclei + neutrons + energy. The released neutrons can cause more fissions → chain reaction. Used in nuclear reactors and bombs.</li>
+        <li><strong>Fusion:</strong> Two light nuclei join to form a heavier one + huge energy. Happens in stars (the Sun runs on fusion). Needs extremely high temperature to overcome electrostatic repulsion.</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Radioactive Decay — Spontaneous and Random</h4>
+      <ul>
+        <li><strong>Spontaneous:</strong> Happens on its own without any external trigger</li>
+        <li><strong>Random:</strong> You can't predict WHEN a specific nucleus will decay</li>
+        <li>Activity A = λN (activity = decay constant × number of undecayed nuclei)</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Half-Life (T½)</h4>
+      <p>Time for HALF the radioactive nuclei to decay. After 1 half-life: N₀/2 remain. After 2 half-lives: N₀/4 remain. After n half-lives: N₀/2ⁿ remain. λ = 0.693/T½</p>
+    </div>
+
+    <div class="concept">
+      <h4>Nuclear Reactor — Key Components</h4>
+      <ul>
+        <li><strong>Fuel rods:</strong> Contain enriched uranium (U-235) — the fuel</li>
+        <li><strong>Moderator:</strong> Slows down neutrons (water or graphite) so they can cause more fissions</li>
+        <li><strong>Control rods:</strong> Absorb excess neutrons (cadmium or boron) — controls reaction rate; pushed in = slower, pulled out = faster</li>
+        <li><strong>Coolant:</strong> Carries heat away from reactor (water) → turns turbines</li>
+        <li><strong>Shielding:</strong> Thick concrete/lead walls to absorb radiation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Mass-Energy Equivalence</div>
+      <div class="f-eq">E = Δmc²</div>
+      <div class="f-note">c = 3×10⁸ m/s</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Radioactive Decay</div>
+      <div class="f-eq">x = x₀ e^(−λt)</div>
+      <div class="f-note">x = N, A, or count rate</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Half-Life & Decay Constant</div>
+      <div class="f-eq">λ = 0.693 / T½</div>
+      <div class="f-note">T½ in seconds</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Activity</div>
+      <div class="f-eq">A = λN</div>
+      <div class="f-note">Activity in Becquerel (Bq)</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">After n half-lives</div>
+      <div class="f-eq">N = N₀ / 2ⁿ</div>
+      <div class="f-note">Super useful shortcut!</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Binding Energy</div>
+      <div class="f-eq">BE = Δm × c²</div>
+      <div class="f-note">Convert Δm in kg first!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Difference: Fission vs Fusion</div>
+    <table class="diff-table">
+      <tr>
+        <th>Feature</th>
+        <th>Nuclear Fission</th>
+        <th>Nuclear Fusion</th>
+      </tr>
+      <tr>
+        <td>Process</td>
+        <td>Heavy nucleus splits into smaller ones</td>
+        <td>Light nuclei join into heavier one</td>
+      </tr>
+      <tr>
+        <td>Fuel</td>
+        <td>Uranium-235, Plutonium-239</td>
+        <td>Hydrogen isotopes (deuterium, tritium)</td>
+      </tr>
+      <tr>
+        <td>Temperature needed</td>
+        <td>Much lower</td>
+        <td>Extremely high (millions of K)</td>
+      </tr>
+      <tr>
+        <td>Energy released per kg</td>
+        <td>Very large</td>
+        <td>Even larger than fission</td>
+      </tr>
+      <tr>
+        <td>Used in</td>
+        <td>Nuclear power plants, A-bombs</td>
+        <td>Stars (the Sun!), H-bombs</td>
+      </tr>
+      <tr>
+        <td>Chain reaction</td>
+        <td>Yes (neutrons cause more fissions)</td>
+        <td>No natural chain reaction</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Half-Life</div>
+    <div class="n-q">A radioactive substance has T½ = 2 hours. Initial activity = 1600 Bq. Find activity after 8 hours.</div>
+    <div class="n-step">Step 1: Number of half-lives = 8/2 = 4 half-lives</div>
+    <div class="n-step">Step 2: Activity after n half-lives = A₀/2ⁿ = 1600/2⁴ = 1600/16</div>
+    <div class="n-ans">✓ Answer: A = 100 Bq</div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Mass-Energy</div>
+    <div class="n-q">Mass defect of a nucleus is 0.03u. Find binding energy. (1u = 1.66×10⁻²⁷ kg)</div>
+    <div class="n-step">Step 1: Δm = 0.03 × 1.66×10⁻²⁷ = 4.98×10⁻²⁹ kg</div>
+    <div class="n-step">Step 2: E = Δmc² = 4.98×10⁻²⁹ × (3×10⁸)²</div>
+    <div class="n-step">Step 3: E = 4.98×10⁻²⁹ × 9×10¹⁶ = 4.48×10⁻¹² J</div>
+    <div class="n-ans">✓ Answer: BE = 4.48×10⁻¹² J ≈ 28 MeV</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 22 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">1 u (atomic mass unit)</div><div class="cs-val">= 1.66×10⁻²⁷ kg</div></div>
+      <div class="cs-item"><div class="cs-label">λ = 0.693/T½</div><div class="cs-val">Key formula!</div></div>
+      <div class="cs-item"><div class="cs-label">Most stable element</div><div class="cs-val">Iron (Fe-56)</div></div>
+      <div class="cs-item"><div class="cs-label">Control rods</div><div class="cs-val">Cadmium/Boron</div></div>
+      <div class="cs-item"><div class="cs-label">Moderator does</div><div class="cs-val">Slows neutrons down</div></div>
+      <div class="cs-item"><div class="cs-label">Radioactive decay is</div><div class="cs-val">Spontaneous & Random</div></div>
+      <div class="cs-item"><div class="cs-label">After 10 half-lives</div><div class="cs-val">1/1024 remains</div></div>
+      <div class="cs-item"><div class="cs-label">Decay equation</div><div class="cs-val">N = N₀e^(-λt)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 23 — COSMOLOGY
+     ========================================== -->
+<section class="chapter" id="ch23">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 23</span>
+    <h2 class="chapter-title">Cosmology — Stars & Universe</h2>
+    <span class="stars">★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>Luminosity</h4>
+      <p>How much total power (energy per second) a star radiates in ALL directions. Units: Watts. The Sun has luminosity ≈ 3.8×10²⁶ W. A star could be very luminous but look dim if it's very far away.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Radiant Flux Intensity (F)</h4>
+      <p>How bright a star appears from Earth. It's the power received per unit area of detector. The further away, the less light hits your detector → inverse square law: F = L/(4πd²). Double the distance → 4× dimmer.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Wien's Displacement Law</h4>
+      <p>A hotter star emits light with a shorter peak wavelength (bluer light). A cooler star peaks at longer wavelength (redder light). λ_max × T = constant = 2.9×10⁻³ m·K. So if you know the color of a star, you can find its temperature!</p>
+    </div>
+
+    <div class="concept">
+      <h4>Stefan-Boltzmann Law</h4>
+      <p>The total power (luminosity) radiated by a star depends on its temperature AND its radius. L = 4πr²σT⁴. Hotter and bigger stars are WAY more luminous (T⁴ means temperature matters enormously).</p>
+    </div>
+
+    <div class="concept">
+      <h4>Red Shift and Hubble's Law</h4>
+      <p>When a galaxy moves away from us, its light gets stretched → wavelength increases → appears more red. This is redshift. Hubble discovered: ALL distant galaxies are moving away from us. The further away, the faster they're moving: v = H₀d (Hubble's Law). This means the universe is EXPANDING! Going backwards in time, everything was once together → Big Bang!</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Radiant Flux Intensity</div>
+      <div class="f-eq">F = L / (4πd²)</div>
+      <div class="f-note">d = distance from star</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Wien's Law</div>
+      <div class="f-eq">λ_max × T = 2.9×10⁻³ m·K</div>
+      <div class="f-note">Find star temperature from color</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Stefan-Boltzmann</div>
+      <div class="f-eq">L = 4πr²σT⁴</div>
+      <div class="f-note">σ = 5.67×10⁻⁸ W/m²K⁴</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Hubble's Law</div>
+      <div class="f-eq">v = H₀d</div>
+      <div class="f-note">H₀ ≈ 2.2×10⁻¹⁸ s⁻¹</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Redshift Formula</div>
+      <div class="f-eq">Δλ/λ ≈ Δf/f ≈ v/c</div>
+      <div class="f-note">For recession velocity</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">Age of Universe</div>
+      <div class="f-eq">t = 1/H₀</div>
+      <div class="f-note">Approximately 14 billion years</div>
+    </div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Wien's Law</div>
+    <div class="n-q">A star emits radiation with peak wavelength 580nm. Find its surface temperature.</div>
+    <div class="n-step">Step 1: λ_max × T = 2.9×10⁻³</div>
+    <div class="n-step">Step 2: T = 2.9×10⁻³ / 580×10⁻⁹ = 2.9×10⁻³ / 5.8×10⁻⁷</div>
+    <div class="n-ans">✓ Answer: T = 5000 K (approximately the Sun's surface temperature!)</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 23 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">F doubles when d</div><div class="cs-val">halves (×4 closer)</div></div>
+      <div class="cs-item"><div class="cs-label">Hotter star = </div><div class="cs-val">Shorter λ, more blue</div></div>
+      <div class="cs-item"><div class="cs-label">Wien constant</div><div class="cs-val">2.9×10⁻³ m·K</div></div>
+      <div class="cs-item"><div class="cs-label">σ value</div><div class="cs-val">5.67×10⁻⁸ W/m²K⁴</div></div>
+      <div class="cs-item"><div class="cs-label">Redshift means galaxy is</div><div class="cs-val">Moving away from us</div></div>
+      <div class="cs-item"><div class="cs-label">Universe expanding →</div><div class="cs-val">Evidence: Big Bang</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 24 — EARTH'S CLIMATE
+     ========================================== -->
+<section class="chapter" id="ch24">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 24</span>
+    <h2 class="chapter-title">Earth's Climate — Environmental Physics</h2>
+    <span class="stars">★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>Earth's Climate System — 5 Components (MEMORIZE)</h4>
+      <ul>
+        <li><strong>Atmosphere</strong> — the air (gases around Earth)</li>
+        <li><strong>Hydrosphere</strong> — all the water (oceans, rivers, groundwater)</li>
+        <li><strong>Cryosphere</strong> — ice and permafrost (frozen stuff)</li>
+        <li><strong>Lithosphere</strong> — Earth's upper rock layer (solid ground)</li>
+        <li><strong>Biosphere</strong> — all living things</li>
+      </ul>
+    </div>
+
+    <div class="concept">
+      <h4>Climate Inertia</h4>
+      <p>Even if we stopped all CO₂ emissions TODAY, the climate would KEEP changing for years/decades. This is because the climate system (especially oceans) responds very slowly to changes. Oceans absorb heat slowly and release it slowly. This delay is "climate inertia." Example: even if we stabilize greenhouse gases, temperatures might still rise for 50+ years.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Earth's Energy Budget</h4>
+      <p>Earth receives energy from the Sun. Some is reflected back (by clouds, ice). Some is absorbed by the surface and atmosphere. In balance: energy in = energy out. Greenhouse gases disturb this balance by trapping more energy → global warming.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Energy Imbalance: Poles vs Equator</h4>
+      <p>The equator receives much more sunlight than the poles (sunlight hits it directly). This energy imbalance drives atmospheric circulation — warm air rises at equator, cool air sinks at poles. This creates wind patterns and ocean currents that distribute heat around the globe.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Coriolis Effect & Atmospheric Cells</h4>
+      <p>Because Earth rotates, moving air gets deflected: to the RIGHT in the Northern Hemisphere, and to the LEFT in the Southern Hemisphere. This deflection creates distinct atmospheric circulation "cells" (like the Hadley cell, Ferrel cell, Polar cell). These cells determine where it rains and where it's dry.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Ocean Density and Circulation</h4>
+      <p>Saltier water is denser and sinks. Colder water is denser and sinks. This difference in density drives ocean circulation (thermohaline circulation). It acts like a giant conveyor belt moving heat around the planet. The Gulf Stream (keeping Europe warm) is part of this system.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Internal vs External Climate Variation</h4>
+      <ul>
+        <li><strong>Internal variations:</strong> Changes that happen within the climate system itself (e.g., El Niño, ocean circulation changes)</li>
+        <li><strong>External forcing:</strong> Changes caused by factors outside the climate system (e.g., changes in solar output, volcanic eruptions, human emissions)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 24 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">5 components</div><div class="cs-val">Atmo, Hydro, Cryo, Litho, Bio</div></div>
+      <div class="cs-item"><div class="cs-label">Climate inertia = </div><div class="cs-val">Climate system's slow response</div></div>
+      <div class="cs-item"><div class="cs-label">Coriolis: N. Hemisphere</div><div class="cs-val">Deflects RIGHT</div></div>
+      <div class="cs-item"><div class="cs-label">Saltier water is</div><div class="cs-val">Denser → sinks</div></div>
+      <div class="cs-item"><div class="cs-label">Cryosphere =</div><div class="cs-val">Ice and permafrost</div></div>
+      <div class="cs-item"><div class="cs-label">Internal variation e.g.</div><div class="cs-val">El Niño</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     CHAPTER 25 — MEDICAL PHYSICS
+     ========================================== -->
+<section class="chapter" id="ch25">
+  <div class="chapter-header">
+    <span class="chapter-num">UNIT 25</span>
+    <h2 class="chapter-title">Medical Physics — Imaging</h2>
+    <span class="stars">★★</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Concepts — Super Simple</div>
+
+    <div class="concept">
+      <h4>Piezoelectric Effect</h4>
+      <p>Certain crystals (like quartz) produce electricity when you squeeze them (mechanical stress → electric signal). Reverse: apply electricity → they vibrate. This is used to generate and detect ultrasound waves in medical imaging.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Ultrasound Imaging</h4>
+      <p>High frequency sound waves (above 20,000 Hz = ultrasound) are sent into the body. They bounce off internal structures. The reflected waves (echoes) are detected. By measuring the time delay and strength, a computer builds an image. Safe for babies (no radiation!). Used for organs, muscles, pregnancies.</p>
+    </div>
+
+    <div class="concept">
+      <h4>X-Rays — How They're Produced</h4>
+      <p>Electrons are accelerated through a high voltage (like 50,000V). They smash into a metal target (usually tungsten). The sudden stopping of electrons releases energy as X-ray photons. Minimum wavelength produced: λ_min = hc/(eV). Higher voltage = shorter wavelength = more penetrating X-rays.</p>
+    </div>
+
+    <div class="concept">
+      <h4>X-Rays — How They Form Images</h4>
+      <p>X-rays pass through soft tissue easily but are ABSORBED by dense materials like bone. So bones show up white (absorbed lots of X-rays, fewer reach the film). Soft tissue shows grey. Air/lungs show dark. Contrast agents (like barium meal) are dense substances that help see soft tissue structures better.</p>
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-name">Min X-ray Wavelength</div>
+      <div class="f-eq">λ_min = hc / (eV)</div>
+      <div class="f-note">V = accelerating voltage</div>
+    </div>
+    <div class="formula-box">
+      <div class="f-name">X-ray photon energy</div>
+      <div class="f-eq">E = eV = hf</div>
+      <div class="f-note">All electron KE → photon</div>
+    </div>
+  </div>
+
+  <div class="numerical">
+    <div class="n-tag">Numerical — Minimum X-ray Wavelength</div>
+    <div class="n-q">Electrons accelerated through 10⁵ V. Find minimum wavelength of X-rays produced.</div>
+    <div class="n-step">Step 1: λ_min = hc/(eV) = (6.63×10⁻³⁴ × 3×10⁸) / (1.6×10⁻¹⁹ × 10⁵)</div>
+    <div class="n-step">Step 2: = 1.989×10⁻²⁵ / 1.6×10⁻¹⁴</div>
+    <div class="n-step">Step 3: = 1.243×10⁻¹¹ m</div>
+    <div class="n-ans">✓ Answer: λ_min ≈ 0.0124 nm (very short — hard X-rays)</div>
+  </div>
+
+  <div class="cheatsheet">
+    <h3>⚡ Chapter 25 Cheatsheet</h3>
+    <div class="cs-grid">
+      <div class="cs-item"><div class="cs-label">Piezoelectric</div><div class="cs-val">Pressure → electricity</div></div>
+      <div class="cs-item"><div class="cs-label">Ultrasound freq</div><div class="cs-val">> 20,000 Hz</div></div>
+      <div class="cs-item"><div class="cs-label">X-ray target</div><div class="cs-val">Usually tungsten</div></div>
+      <div class="cs-item"><div class="cs-label">Bones in X-ray</div><div class="cs-val">White (absorb X-rays)</div></div>
+      <div class="cs-item"><div class="cs-label">Higher voltage →</div><div class="cs-val">Shorter λ, more penetrating</div></div>
+      <div class="cs-item"><div class="cs-label">Contrast agent</div><div class="cs-val">Makes soft tissue visible</div></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end container -->
+
+<!-- ==========================================
+     GUESS PAPER / TEST SECTION
+     ========================================== -->
+<div class="test-section" id="test">
+  <div class="container">
+
+    <div class="test-hero">
+      <h2>🎯 AMK GUESS PAPER</h2>
+      <p>Based on FBISE Model Paper structure · Most dangerous questions · Actual exam format</p>
+      <p style="color: var(--accent); margin-top:0.5rem; font-family: 'Space Mono', monospace; font-size:0.8rem;">SECTION A: 17 MCQs | SECTION B: 14 Short Questions (choose 1 from each pair) | SECTION C: 4 Long Questions</p>
+    </div>
+
+    <!-- ===== SECTION A — MCQs ===== -->
+    <div class="section-label">📝 SECTION — A &nbsp;|&nbsp; MCQs &nbsp;|&nbsp; 17 Marks &nbsp;|&nbsp; 25 Minutes</div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (1)</div>
+      <div class="q-text">The distance between two identical balls is R. If the distance is reduced to half of R, the gravitational force will become:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) half</div>
+        <div class="mcq-option">(B) quarter</div>
+        <div class="mcq-option">(C) double</div>
+        <div class="mcq-option">(D) four times</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(D) Four times</div>
+        <div class="ans-explain">F ∝ 1/r². If r is halved, F ∝ 1/(r/2)² = 4/r² — force becomes 4 times larger.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (2)</div>
+      <div class="q-text">As we go further away from the surface of the Earth, the value of 'g':</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) remains same</div>
+        <div class="mcq-option">(B) increases</div>
+        <div class="mcq-option">(C) decreases</div>
+        <div class="mcq-option">(D) depends on mass</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(C) Decreases</div>
+        <div class="ans-explain">g = GM/r². As r increases, g decreases. At double the radius, g becomes 1/4.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (3)</div>
+      <div class="q-text">SI unit of Luminosity is:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Watts</div>
+        <div class="mcq-option">(B) cd/m²</div>
+        <div class="mcq-option">(C) Joules</div>
+        <div class="mcq-option">(D) cd·m²</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(A) Watts</div>
+        <div class="ans-explain">Luminosity = total power radiated by a star. Power is measured in Watts (W = J/s).</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (4)</div>
+      <div class="q-text">If A is the amplitude of an oscillating system, the total distance covered during its time period is:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) A/2</div>
+        <div class="mcq-option">(B) A</div>
+        <div class="mcq-option">(C) 2A</div>
+        <div class="mcq-option">(D) 4A</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(D) 4A</div>
+        <div class="ans-explain">In one complete oscillation: from center to +A (distance A), back to center (A), to −A (A), back to center (A). Total = 4A.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (5)</div>
+      <div class="q-text">The phenomenon of diffraction is more prominent when the size of the obstacle is:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) larger than λ</div>
+        <div class="mcq-option">(B) smaller than λ</div>
+        <div class="mcq-option">(C) comparable to λ</div>
+        <div class="mcq-option">(D) independent of λ</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(C) Comparable to the wavelength of incident light</div>
+        <div class="ans-explain">Diffraction is maximum when obstacle/slit size ≈ wavelength. This is why sound diffracts around buildings but light (tiny λ) usually doesn't.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (6)</div>
+      <div class="q-text">Which of the following is equivalent to 1.0 Volt?</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Newton per second</div>
+        <div class="mcq-option">(B) Joule per second</div>
+        <div class="mcq-option">(C) Joule per Coulomb</div>
+        <div class="mcq-option">(D) Coulomb per Joule</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(C) Joule per Coulomb</div>
+        <div class="ans-explain">V = Work done / Charge = Joules / Coulombs. So 1V = 1 J/C.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (7)</div>
+      <div class="q-text">In a full wave bridge rectifier, how many diodes conduct during each half cycle of AC input?</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) 1</div>
+        <div class="mcq-option">(B) 2</div>
+        <div class="mcq-option">(C) 3</div>
+        <div class="mcq-option">(D) 4</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(B) 2</div>
+        <div class="ans-explain">In a bridge rectifier (4 diodes total): during each half cycle, 2 diodes are forward biased and conduct, while 2 are reverse biased and block.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (8)</div>
+      <div class="q-text">A photoelectric cell is a device which:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) converts electricity into light</div>
+        <div class="mcq-option">(B) converts light into electricity</div>
+        <div class="mcq-option">(C) stores light energy</div>
+        <div class="mcq-option">(D) stores electricity</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(B) converts light energy into electricity</div>
+        <div class="ans-explain">Photoelectric effect: when light of sufficient frequency hits the metal, electrons are ejected creating a current (electricity from light).</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (9)</div>
+      <div class="q-text">If the uncertainty in the position of an electron is zero, the uncertainty in its momentum will be:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) less than h/4π</div>
+        <div class="mcq-option">(B) greater than h/4π</div>
+        <div class="mcq-option">(C) zero</div>
+        <div class="mcq-option">(D) infinite</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(D) Infinite</div>
+        <div class="ans-explain">Heisenberg: Δx·Δp ≥ h/4π. If Δx = 0, then Δp must be infinite. You cannot know position exactly without completely losing knowledge of momentum.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (10)</div>
+      <div class="q-text">The process by which a heavy nucleus splits into two smaller nuclei is called:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Fission</div>
+        <div class="mcq-option">(B) Fusion</div>
+        <div class="mcq-option">(C) Alpha decay</div>
+        <div class="mcq-option">(D) Beta decay</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(A) Fission</div>
+        <div class="ans-explain">Nuclear Fission = heavy nucleus SPLITS. Nuclear Fusion = light nuclei JOIN. Remember: Fission = split (like a "fissure" crack).</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (11)</div>
+      <div class="q-text">Which of the following statements is TRUE about a photon?</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Zero mass, zero momentum</div>
+        <div class="mcq-option">(B) Finite mass, finite momentum</div>
+        <div class="mcq-option">(C) Zero mass, finite momentum</div>
+        <div class="mcq-option">(D) Finite mass, zero momentum</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(C) Zero mass but finite value of momentum</div>
+        <div class="ans-explain">Photons have zero rest mass, but they DO have momentum: p = E/c = h/λ. This was proved by the Compton Effect!</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (12)</div>
+      <div class="q-text">Which law gives the relationship between brightness and distance from a star?</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Law of brightness</div>
+        <div class="mcq-option">(B) Direct Square Law</div>
+        <div class="mcq-option">(C) Inverse Square Law of brightness</div>
+        <div class="mcq-option">(D) Inverse Square Law of light</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(C) Inverse Square Law of brightness</div>
+        <div class="ans-explain">F = L/(4πd²). As distance doubles, flux intensity (brightness) decreases by a factor of 4. This is the inverse square law.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (13)</div>
+      <div class="q-text">Capacitor is a device used to:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Store electrical energy</div>
+        <div class="mcq-option">(B) Vary the resistance</div>
+        <div class="mcq-option">(C) Store magnetic energy</div>
+        <div class="mcq-option">(D) Dissipate energy</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(A) Store electrical energy</div>
+        <div class="ans-explain">A capacitor stores electrical energy in the electric field between its plates. E = ½CV².</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (14)</div>
+      <div class="q-text">Average translational kinetic energy of an ideal gas molecule can be written as:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) 2/(3kT)</div>
+        <div class="mcq-option">(B) 3RT/2</div>
+        <div class="mcq-option">(C) 2/(3RT)</div>
+        <div class="mcq-option">(D) 3kT/2</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(D) 3kT/2</div>
+        <div class="ans-explain">Average KE per molecule = (3/2)kT where k is Boltzmann's constant = 1.38×10⁻²³ J/K. This increases linearly with temperature.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (15)</div>
+      <div class="q-text">In SHM, when acceleration is maximum, velocity is:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) Maximum</div>
+        <div class="mcq-option">(B) Increases</div>
+        <div class="mcq-option">(C) Is constant</div>
+        <div class="mcq-option">(D) Zero</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(D) Zero</div>
+        <div class="ans-explain">Acceleration is maximum at the ends (x = x₀) where displacement is maximum. At that point, velocity = 0 (momentarily stopped before reversing).</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (16)</div>
+      <div class="q-text">What are cadmium or boron rods used for in a nuclear reactor?</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) To slow down the reaction</div>
+        <div class="mcq-option">(B) To absorb excess neutrons</div>
+        <div class="mcq-option">(C) To absorb alpha particles</div>
+        <div class="mcq-option">(D) None</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(B) To absorb excess neutrons</div>
+        <div class="ans-explain">Control rods (cadmium/boron) absorb neutrons. Pushing them in absorbs more neutrons → slows the chain reaction. Pulling out → reaction speeds up. They CONTROL the reaction rate.</div>
+      </div>
+    </div>
+
+    <div class="mcq-item">
+      <div class="q-num">Q1 (17)</div>
+      <div class="q-text">Energy of a gamma photon having wavelength of 1Å (10⁻¹⁰ m) is approximately:</div>
+      <div class="mcq-options">
+        <div class="mcq-option">(A) 12.4×10³ eV</div>
+        <div class="mcq-option">(B) 12.4×10⁴ eV</div>
+        <div class="mcq-option">(C) 12.4×10⁻³ eV</div>
+        <div class="mcq-option">(D) 12.4×10⁻⁴ eV</div>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="answer-reveal">
+        <div class="ans-label">✓ Correct Answer</div>
+        <div class="ans-text">(A) 12.4×10³ eV = 12.4 keV</div>
+        <div class="ans-explain">E = hc/λ = (6.63×10⁻³⁴ × 3×10⁸)/10⁻¹⁰ ≈ 1.99×10⁻¹⁵ J ÷ 1.6×10⁻¹⁹ ≈ 12,431 eV ≈ 12.4 keV.</div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION B — SHORT QUESTIONS ===== -->
+    <div class="section-label">✏️ SECTION — B &nbsp;|&nbsp; Short Questions &nbsp;|&nbsp; 42 Marks &nbsp;|&nbsp; Attempt ONE from each pair</div>
+
+    <!-- Q2(i) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(i):</strong> Calculate the orbital speed of a satellite orbiting the Earth at an altitude equal to Earth's radius. (G = 6.67×10⁻¹¹, M = 6×10²⁴ kg, R = 6.4×10⁶ m) <span class="tag tag-num">Numerical</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Given:</strong> Altitude h = R_E = 6.4×10⁶ m<br>
+        Total radius r = R + h = 6.4×10⁶ + 6.4×10⁶ = 12.8×10⁶ m<br><br>
+        <strong>Formula:</strong> v = √(GM/r)<br>
+        v = √(6.67×10⁻¹¹ × 6×10²⁴ / 12.8×10⁶)<br>
+        v = √(4.0×10¹⁴ / 12.8×10⁶) = √(3.125×10⁷)<br>
+        <strong>v ≈ 5590 m/s ≈ 5.6 km/s ✓</strong>
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(i) OR:</strong> Write any THREE conditions for observing interference fringes. <span class="tag tag-key">Theory</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        Three conditions for observing interference fringes:<br><br>
+        1. <strong>Coherent sources:</strong> The two sources must be coherent — same frequency and a constant phase difference between them.<br><br>
+        2. <strong>Monochromatic light:</strong> The light must be monochromatic (single wavelength/color). White light produces overlapping colored fringes that wash each other out.<br><br>
+        3. <strong>Comparable dimensions:</strong> The slit separation must be comparable to the wavelength of light, and slits must be narrow enough to produce diffraction, allowing waves to spread and overlap.
+      </div>
+    </div>
+
+    <!-- Q2(ii) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(ii):</strong> Explain how pressure is exerted by the movement of gas molecules. <span class="tag tag-def">Concept</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        Gas molecules are in constant, rapid, random motion. They travel in all directions and frequently collide with the walls of the container.<br><br>
+        When a molecule hits a wall, it exerts a force on the wall due to the change in its momentum (Newton's 2nd Law: F = Δp/Δt). The molecule bounces back.<br><br>
+        There are billions of these collisions happening every second on every part of the wall surface. The average force per unit area from all these collisions is what we measure as <strong>pressure</strong>.<br><br>
+        Higher temperature → molecules move faster → harder and more frequent collisions → higher pressure.<br>
+        More molecules in same volume → more collisions per second → higher pressure.
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(ii) OR:</strong> Write three examples of resonance from everyday life. <span class="tag tag-key">Examples</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        Three examples of resonance in everyday life:<br><br>
+        1. <strong>Radio/TV tuning:</strong> When you tune a radio, you're matching the frequency of the LC circuit in the receiver to the frequency of the incoming radio waves — resonance amplifies that signal.<br><br>
+        2. <strong>Microwave oven:</strong> Microwaves have frequency matching the natural vibration frequency of water molecules. The water molecules resonate and vibrate violently, generating heat that cooks food.<br><br>
+        3. <strong>Musical instruments:</strong> A guitar string vibrates at its natural frequency and causes the hollow body of the guitar to resonate, amplifying the sound. Same principle in wind instruments (air columns resonate).
+      </div>
+    </div>
+
+    <!-- Q2(iii) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(iii):</strong> The fringe spacing between the central maxima and 1st minima is 2mm. If light of 500nm is used, find the separation between the slits. Screen distance = 1m. <span class="tag tag-num">Numerical</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Given:</strong> Δy = 2mm = 2×10⁻³ m, λ = 500nm = 500×10⁻⁹ m, L = 1m<br><br>
+        <strong>Formula:</strong> Δy = λL/d → d = λL/Δy<br>
+        d = (500×10⁻⁹ × 1) / (2×10⁻³)<br>
+        d = 500×10⁻⁹ / 2×10⁻³ = 2.5×10⁻⁴ m<br><br>
+        <strong>d = 0.25 mm ✓</strong>
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(iii) OR:</strong> List the uses of capacitors in various household appliances. <span class="tag tag-key">Applications</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        Uses of capacitors in household appliances:<br><br>
+        1. <strong>Flash guns (cameras):</strong> Capacitor stores large charge, then releases it all at once to produce a bright flash of light.<br><br>
+        2. <strong>Electric fans and motors:</strong> Capacitors are used to create a phase difference to start the motor (start capacitors) and improve efficiency (run capacitors).<br><br>
+        3. <strong>Rectification circuits:</strong> Smoothing capacitors are connected after a rectifier to convert pulsating DC to smooth DC by filling in the gaps between pulses.<br><br>
+        4. <strong>Refrigerators:</strong> The compressor motor uses capacitors for starting.<br><br>
+        5. <strong>Tuning circuits in radios:</strong> Variable capacitors are used to tune to the desired frequency.
+      </div>
+    </div>
+
+    <!-- Q2(iv) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(iv):</strong> Define mutual inductance and write its unit. <span class="tag tag-def">Definition</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Mutual Inductance (M):</strong><br>
+        Mutual inductance is the property of two coils whereby a change in current in one coil (primary) induces an EMF in the neighboring coil (secondary).<br><br>
+        Mathematically: EMF₂ = −M × (dI₁/dt)<br><br>
+        where M is the mutual inductance, and dI₁/dt is the rate of change of current in the primary coil.<br><br>
+        <strong>Unit:</strong> Henry (H)<br>
+        1 Henry = 1 Volt·second/Ampere (V·s/A)<br><br>
+        M depends on: the geometry of the coils, number of turns, and the medium between them.
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(iv) OR:</strong> Define gravitational field strength. Write its formula and unit. <span class="tag tag-def">Definition</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Gravitational Field Strength (g):</strong><br>
+        The gravitational field strength at a point is defined as the gravitational force experienced per unit mass at that point.<br><br>
+        g = F/m (force per unit mass)<br><br>
+        For a point mass M at distance r:<br>
+        <strong>g = GM/r²</strong><br><br>
+        <strong>Unit:</strong> N/kg (Newton per kilogram) or equivalently m/s² (metres per second squared)<br><br>
+        At Earth's surface: g ≈ 9.8 N/kg<br>
+        It is a vector quantity, directed toward the center of the mass creating the field.
+      </div>
+    </div>
+
+    <!-- Q2(v) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(v):</strong> When electrons are accelerated through a potential difference of 10⁵ volts in an X-ray tube, calculate the minimum wavelength produced. <span class="tag tag-num">Numerical</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Given:</strong> V = 10⁵ V, e = 1.6×10⁻¹⁹ C, h = 6.63×10⁻³⁴ J·s, c = 3×10⁸ m/s<br><br>
+        <strong>Principle:</strong> All kinetic energy of electron converts to photon energy: eV = hc/λ_min<br><br>
+        λ_min = hc/(eV) = (6.63×10⁻³⁴ × 3×10⁸) / (1.6×10⁻¹⁹ × 10⁵)<br>
+        λ_min = 1.989×10⁻²⁵ / 1.6×10⁻¹⁴<br>
+        <strong>λ_min = 1.24×10⁻¹¹ m = 0.0124 nm ✓</strong>
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(v) OR:</strong> AC voltage across a 0.5μF capacitor is 16sin(2×10³t) V. Find the capacitive reactance. <span class="tag tag-num">Numerical</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Given:</strong> V = 16sin(2×10³t), so ω = 2×10³ rad/s, C = 0.5μF = 0.5×10⁻⁶ F<br><br>
+        <strong>Formula:</strong> X_C = 1/(ωC)<br>
+        X_C = 1 / (2×10³ × 0.5×10⁻⁶)<br>
+        X_C = 1 / (10⁻³) = 1000 Ω<br><br>
+        <strong>X_C = 1000 Ω = 1 kΩ ✓</strong><br><br>
+        Peak current I₀ = V₀/X_C = 16/1000 = 16 mA
+      </div>
+    </div>
+
+    <!-- Q2(vi) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(vi):</strong> Define (a) cryosphere (b) lithosphere. <span class="tag tag-def">Definitions</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>(a) Cryosphere:</strong><br>
+        The cryosphere includes all frozen water on Earth — polar ice caps, glaciers, sea ice, ice sheets (like Antarctica and Greenland), and permafrost (permanently frozen ground). It plays a crucial role in regulating Earth's temperature because ice reflects sunlight (high albedo).<br><br>
+        <strong>(b) Lithosphere:</strong><br>
+        The lithosphere is Earth's outermost solid shell — consisting of the crust and the uppermost part of the mantle. It is broken into tectonic plates that slowly move. The lithosphere interacts with the climate system through volcanic eruptions (which release CO₂ and aerosols) and by influencing ocean and atmospheric circulation patterns.
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(vi) OR:</strong> What are the conditions required for pair production to occur? <span class="tag tag-key">Conditions</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        Conditions required for pair production:<br><br>
+        1. <strong>Minimum energy:</strong> The photon must have energy ≥ 1.02 MeV (= 2 × 0.511 MeV, the rest mass energy of electron + positron). Below this energy, pair production cannot occur.<br><br>
+        2. <strong>Presence of a nucleus:</strong> Pair production cannot occur in free space. A heavy nucleus must be nearby to absorb excess momentum and conserve both energy and momentum.<br><br>
+        3. <strong>Gamma ray photon:</strong> The photon must be a high-energy gamma ray (short wavelength, high frequency) to have sufficient energy.<br><br>
+        Result: γ → e⁻ + e⁺ (electron + positron pair created from the photon's energy)
+      </div>
+    </div>
+
+    <!-- Q2(vii) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(vii):</strong> What is the application of piezoelectric effect in medical science? <span class="tag tag-key">Application</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Piezoelectric Effect in Medical Science — Ultrasound Imaging:</strong><br><br>
+        The piezoelectric effect is used to both generate and detect ultrasound waves in medical imaging devices (ultrasound scanners).<br><br>
+        <strong>Generation:</strong> An alternating electric voltage is applied to a piezoelectric crystal (like lead zirconate titanate — PZT). The crystal vibrates rapidly (at ultrasonic frequencies above 20,000 Hz), generating ultrasound waves that are sent into the patient's body.<br><br>
+        <strong>Detection:</strong> When reflected ultrasound echoes return from internal body structures, they hit the crystal. The crystal compresses and stretches due to these pressure waves, generating small electric signals (inverse piezoelectric effect). These signals are processed by a computer to create an image.<br><br>
+        <strong>Applications:</strong> Imaging of organs (liver, kidneys), fetal monitoring during pregnancy, detecting tumors, guiding needle biopsies. Ultrasound is safe as it uses no ionizing radiation.
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(vii) OR:</strong> Explain how electron microscopes achieve very high resolution. <span class="tag tag-key">Explanation</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Electron Microscope — High Resolution:</strong><br><br>
+        Resolution of a microscope depends on the wavelength used: smaller wavelength → higher resolution (can see smaller details).<br><br>
+        Visible light has wavelengths of 400–700 nm. This limits optical microscopes to objects no smaller than about 200 nm.<br><br>
+        Electrons, when accelerated through high voltages, have de Broglie wavelengths much smaller than visible light (often 0.001 to 0.01 nm). Using λ = h/mv, higher speed (higher voltage) → smaller wavelength.<br><br>
+        Because the electron wavelength is thousands of times smaller than light wavelength, electron microscopes can resolve details at the atomic scale — able to see objects as small as individual atoms (0.1 nm).<br><br>
+        Electrons are focused using magnetic lenses (since electrons are charged and bend in magnetic fields) instead of glass lenses.
+      </div>
+    </div>
+
+    <!-- Q2(viii) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(viii):</strong> Sketch the variation of binding energy per nucleon with nucleon number. <span class="tag tag-key">Graph + Explanation</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Graph Description (for 3 marks, draw a curve on paper):</strong><br><br>
+        • x-axis: Nucleon number (A), from 0 to ~240<br>
+        • y-axis: Binding energy per nucleon (MeV), from 0 to ~9 MeV<br><br>
+        <strong>Shape of curve:</strong><br>
+        — Starts low for very small A (H, He)<br>
+        — Rises steeply, reaching a peak at approximately A = 56 (Iron — Fe-56, most stable nucleus, BE ≈ 8.8 MeV/nucleon)<br>
+        — Gradually decreases for heavier nuclei (like uranium, A ≈ 235, BE ≈ 7.6 MeV/nucleon)<br><br>
+        <strong>Key conclusions from the graph:</strong><br>
+        • Elements lighter than iron can release energy by FUSION (moving toward the peak)<br>
+        • Elements heavier than iron can release energy by FISSION (splitting toward the peak)<br>
+        • Iron (Fe-56) is the most stable nucleus in the universe
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(viii) OR:</strong> What is climate inertia? <span class="tag tag-def">Definition + Explanation</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Climate Inertia:</strong><br><br>
+        Climate inertia is the phenomenon by which the climate system shows resistance or slowness to change, even when significant factors (like greenhouse gas concentrations) are altered.<br><br>
+        <strong>Why does it occur?</strong><br>
+        The climate system — especially the oceans — has enormous heat capacity. Oceans absorb and release heat very slowly. Even if we stopped all greenhouse gas emissions today, the heat already absorbed by the oceans would continue to warm the atmosphere for decades.<br><br>
+        <strong>Example:</strong><br>
+        Stabilization of greenhouse emissions might show a very slow climate response due to complex feedback systems. Temperatures may still rise for 50-100 years even after emissions stop.<br><br>
+        <strong>Types of Climate Change (related):</strong><br>
+        • Internal variations: Changes within the climate system (e.g., El Niño, natural ocean circulation shifts)<br>
+        • External forcing: Changes from outside (volcanic eruptions, changes in solar output, human emissions)
+      </div>
+    </div>
+
+    <!-- Q2(ix) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(ix):</strong> How pressure in a gas is related to average translational kinetic energy of molecules? <span class="tag tag-key">Relation</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        From the kinetic theory derivation:<br><br>
+        pV = Nm/3 × ⟨c²⟩ = (2/3)N × (½m⟨c²⟩) = (2/3) × N × ⟨KE⟩<br><br>
+        Therefore: <strong>p = (2/3) × (N/V) × ⟨KE⟩</strong><br><br>
+        where N/V is the number density of molecules and ⟨KE⟩ is the average translational kinetic energy per molecule.<br><br>
+        <strong>Conclusion:</strong> Pressure is DIRECTLY PROPORTIONAL to the average translational kinetic energy of gas molecules.<br><br>
+        Since ⟨KE⟩ = (3/2)kT, substituting:<br>
+        p = (2/3) × (N/V) × (3/2)kT = N·kT/V<br>
+        → pV = NkT = nRT (ideal gas law)
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(ix) OR:</strong> Distinguish between root-mean-square (rms) and peak values for sinusoidal AC. <span class="tag tag-key">Difference</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Peak Value (V₀ or I₀):</strong><br>
+        The peak value is the maximum value that an alternating voltage or current reaches during each cycle. It represents the amplitude of the sinusoidal waveform.<br><br>
+        V = V₀ sin(ωt) — V₀ is the peak voltage<br><br>
+        <strong>RMS Value (V_rms or I_rms):</strong><br>
+        The rms (root mean square) value is the effective value of alternating current or voltage. It is defined as the square root of the mean (average) of the squares of all instantaneous values over one complete cycle.<br><br>
+        V_rms = V₀/√2 ≈ 0.707 V₀<br>
+        I_rms = I₀/√2 ≈ 0.707 I₀<br><br>
+        <strong>Key difference:</strong><br>
+        The rms value is significant because an AC supply of V_rms volts produces the SAME heating effect (same power dissipation) as a DC supply of the same voltage. In Pakistan, 220V supply means V_rms = 220V, so peak voltage V₀ = 220√2 ≈ 311V.
+      </div>
+    </div>
+
+    <!-- Q2(x) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(x):</strong> Explain briefly how global climate is determined by energy transfer from the Sun. <span class="tag tag-key">Explanation</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Energy from the Sun and Global Climate:</strong><br><br>
+        The Sun is the primary driver of Earth's climate. Solar energy reaches Earth as electromagnetic radiation (mainly visible light and infrared).<br><br>
+        <strong>Earth's Energy Budget:</strong> Of all solar energy reaching Earth — about 30% is reflected back to space by clouds, ice, and atmosphere (albedo). About 70% is absorbed by the Earth's surface and atmosphere, warming it.<br><br>
+        <strong>Energy imbalance between equator and poles:</strong><br>
+        The equator receives sunlight nearly perpendicular (more concentrated), while poles receive sunlight at shallow angles (spread over larger area). This means equator absorbs far more energy than the poles.<br><br>
+        This temperature difference drives atmospheric circulation: warm air rises at the equator, moves toward the poles, cools, and sinks. This creates global wind patterns (trade winds, westerlies, polar easterlies).<br><br>
+        The same energy imbalance also drives ocean currents, which further redistribute heat around the planet. Together, these determine regional climates — rainfall, temperature, seasons — everywhere on Earth.
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(x) OR:</strong> What is Stefan-Boltzmann law? Explain briefly. <span class="tag tag-def">Law</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Stefan-Boltzmann Law:</strong><br><br>
+        The Stefan-Boltzmann law states that the total power (luminosity) radiated per unit surface area of a perfect black body is directly proportional to the fourth power of its absolute temperature.<br><br>
+        <strong>Formula:</strong> L = 4πr²σT⁴<br><br>
+        where:<br>
+        • L = Luminosity (total power radiated), in Watts<br>
+        • r = radius of the star<br>
+        • σ = Stefan-Boltzmann constant = 5.67×10⁻⁸ W/m²K⁴<br>
+        • T = absolute temperature in Kelvin<br><br>
+        <strong>Key implication:</strong> Temperature has an enormous effect. If you double the temperature, the luminosity increases by 2⁴ = 16 times! This is why hot blue stars are millions of times more luminous than cool red stars, even if similar in size.
+      </div>
+    </div>
+
+    <!-- Q2(xi) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(xi):</strong> Explain why g is approximately constant for small changes in height near the Earth's surface. <span class="tag tag-key">Concept</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        g = GM/r² where r is the distance from Earth's center.<br><br>
+        Earth's radius R ≈ 6400 km = 6.4×10⁶ m<br><br>
+        For small height changes near the surface (say h = 1 km, 10 km, even 100 km):<br>
+        r = R + h ≈ R (since h << R)<br><br>
+        For example: h = 10 km → r = 6410 km. Change in r = 10/6400 = 0.16% — less than 0.2%!<br><br>
+        Since g ∝ 1/r², a 0.16% change in r causes only about 0.32% change in g.<br><br>
+        This change is so tiny that for all practical purposes near Earth's surface, g remains approximately constant at 9.8 m/s² (or 9.81 m/s²).<br><br>
+        Therefore, we use g = constant in everyday calculations (throwing a ball, projectile motion, etc.) without significant error.
+      </div>
+    </div>
+
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(xi) OR:</strong> Describe the function of control rods in a nuclear reactor. <span class="tag tag-key">Function</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Control Rods in a Nuclear Reactor:</strong><br><br>
+        Control rods are made of neutron-absorbing materials, typically cadmium or boron, which can absorb neutrons without themselves undergoing fission.<br><br>
+        <strong>Function:</strong><br>
+        They control the rate of the chain reaction in the reactor core by absorbing excess neutrons.<br><br>
+        • When control rods are pushed IN (deeper into the core): they absorb more neutrons, fewer neutrons are available to cause further fissions → chain reaction slows down → less energy/heat produced.<br><br>
+        • When control rods are pulled OUT: fewer neutrons are absorbed, more neutrons available for fission → reaction speeds up → more energy produced.<br><br>
+        • In an emergency, control rods are fully inserted (SCRAM procedure) to immediately shut down the reactor by completely absorbing all free neutrons and stopping the chain reaction.
+      </div>
+    </div>
+
+    <!-- Q2(xii) -->
+    <div class="short-q">
+      <div class="q-text"><strong>Q2(xii):</strong> What is a diffraction grating? <span class="tag tag-def">Definition</span></div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Answer</button>
+      <div class="short-answer">
+        <strong>Diffraction Grating:</strong><br><br>
+        A diffraction grating is an optical device consisting of a large number of parallel, equally spaced slits (or lines) ruled on a transparent or reflective surface. A typical grating may have 300 to 5000 lines per millimeter.<br><br>
+        <strong>How it works:</strong><br>
+        When light passes through (or reflects from) the grating, each slit acts as a source of secondary waves (Huygens' principle). These waves interfere with each other. Constructive interference occurs only in specific directions given by:<br><br>
+        d sin θ = nλ (where d = slit spacing, n = order, λ = wavelength)<br><br>
+        <strong>Use:</strong><br>
+        Different wavelengths (colors) exit at different angles, so the grating splits white light into a spectrum. It is used to determine the wavelength of light with high precision. It produces sharper and more widely separated maxima than a double slit, making it better for spectral analysis.
+      </div>
+    </div>
+
+    <!-- ===== SECTION C — LONG QUESTIONS ===== -->
+    <div class="section-label">📖 SECTION — C &nbsp;|&nbsp; Long Questions &nbsp;|&nbsp; 26 Marks &nbsp;|&nbsp; Attempt ALL</div>
+
+    <!-- Q3 -->
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.3: Define the term gravitational potential. Derive the expression for gravitational potential in the field due to a point mass.</div>
+        <span class="marks-badge">7 Marks ⭐⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Definition (1 mark)</h5>
+          <p>Gravitational potential (φ) at a point in a gravitational field is defined as the work done per unit mass in bringing a small test mass from infinity to that point, without any acceleration.</p>
+          <p>φ = W/m (where W = work done and m = test mass)</p>
+          <p>It is a scalar quantity. Its SI unit is J/kg. The gravitational potential is always NEGATIVE because gravity is an attractive force — it does positive work on the mass as it comes from infinity, so the potential energy decreases (becomes more negative).</p>
+        </div>
+        <div class="la-section">
+          <h5>Derivation — Step 1: Setup</h5>
+          <p>Consider a point mass M at the origin. We want to find the gravitational potential at point P, which is at distance r from M.</p>
+          <p>We bring a small test mass m from infinity to point P. At any intermediate distance x from M, the gravitational force on the test mass is:</p>
+        </div>
+        <div class="la-formula">F = GMm / x²  (attractive, directed toward M)</div>
+        <div class="la-section">
+          <h5>Derivation — Step 2: Work Done</h5>
+          <p>To move the test mass a small distance dx toward M (dx is negative, moving inward), the work done by gravity is:</p>
+        </div>
+        <div class="la-formula">dW = F · dx = (GMm/x²) · (−dx)  [negative dx because moving inward]</div>
+        <div class="la-section">
+          <h5>Derivation — Step 3: Integration</h5>
+          <p>Total work done bringing mass from infinity (x = ∞) to r (x = r):</p>
+        </div>
+        <div class="la-formula">W = ∫[∞ to r] (−GMm/x²) dx = −GMm ∫[∞ to r] x⁻² dx</div>
+        <div class="la-formula">W = −GMm [−x⁻¹]  from ∞ to r = −GMm [−1/r + 1/∞]</div>
+        <div class="la-formula">W = −GMm (−1/r + 0) = +GMm/r</div>
+        <div class="la-section">
+          <h5>Derivation — Step 4: Final Result</h5>
+          <p>Gravitational potential φ = Work done per unit mass = W/m:</p>
+        </div>
+        <div class="la-formula">φ = −GM/r</div>
+        <div class="la-section">
+          <h5>Key Points about the result</h5>
+          <ul>
+            <li>φ is ALWAYS negative for gravitational fields (gravity is attractive)</li>
+            <li>φ = 0 at r = ∞ (at infinity, potential is zero — reference point)</li>
+            <li>As r decreases (closer to M), φ becomes more negative</li>
+            <li>Gravitational PE of mass m: Ep = mφ = −GMm/r</li>
+            <li>φ is a scalar, so potentials from multiple masses simply add algebraically</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.3 OR: Analyze the interchange between kinetic and potential energy during simple harmonic motion (with energy diagrams/graphs).</div>
+        <span class="marks-badge">7 Marks ⭐⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Total Energy in SHM</h5>
+          <p>In SHM, the total mechanical energy (E) is constant — it is conserved throughout the motion. It continuously switches between kinetic energy (KE) and potential energy (PE), but their SUM remains constant at all times.</p>
+        </div>
+        <div class="la-formula">E_total = KE + PE = ½mω²x₀² = constant</div>
+        <div class="la-section">
+          <h5>Expressions for KE and PE</h5>
+          <p>At displacement x from equilibrium:</p>
+          <ul>
+            <li>PE = ½mω²x² (increases with displacement)</li>
+            <li>KE = ½mω²(x₀² − x²) = E_total − PE</li>
+            <li>v = ω√(x₀² − x²) at displacement x</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>At Different Positions</h5>
+          <ul>
+            <li><strong>At equilibrium (x = 0):</strong> PE = 0, KE = ½mω²x₀² (MAXIMUM). All energy is kinetic. Object moves fastest here.</li>
+            <li><strong>At maximum displacement (x = ±x₀):</strong> KE = 0, PE = ½mω²x₀² (MAXIMUM). All energy is potential. Object momentarily stops here.</li>
+            <li><strong>At x = x₀/√2:</strong> KE = PE = ½ × Total Energy. Energy is equally split.</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Graph Description (draw on paper)</h5>
+          <ul>
+            <li>Plot KE vs displacement: inverted parabola — maximum at center, zero at extremes</li>
+            <li>Plot PE vs displacement: upright parabola — zero at center, maximum at extremes</li>
+            <li>Total energy: horizontal straight line at E = ½mω²x₀²</li>
+            <li>At every point: KE + PE = E_total (constant)</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Energy vs Time Graphs</h5>
+          <p>KE oscillates as KE = ½mω²x₀²cos²(ωt) — a squared cosine curve, always ≥ 0</p>
+          <p>PE oscillates as PE = ½mω²x₀²sin²(ωt) — a squared sine curve, always ≥ 0</p>
+          <p>Both oscillate at TWICE the frequency of displacement. Their sum = constant = ½mω²x₀²</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.4: Define interference. Discuss conditions for observing interference. Give expressions for path difference for constructive and destructive interference.</div>
+        <span class="marks-badge">6 Marks ⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Definition of Interference</h5>
+          <p>Interference is the phenomenon in which two or more waves superpose (overlap) to produce a resultant wave of greater, lower, or the same amplitude. The resultant displacement at any point is the algebraic sum of the displacements due to individual waves (Principle of Superposition).</p>
+          <ul>
+            <li><strong>Constructive Interference:</strong> Waves reinforce each other → larger amplitude → bright fringe</li>
+            <li><strong>Destructive Interference:</strong> Waves cancel each other → smaller/zero amplitude → dark fringe</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Conditions for Observing Interference</h5>
+          <ul>
+            <li><strong>1. Coherent sources:</strong> The two sources must be coherent — they must have the same frequency and a constant phase difference. Incoherent sources (random phase changes) would produce a uniform brightness, not fringes.</li>
+            <li><strong>2. Monochromatic light:</strong> Light of a single wavelength is needed. White light produces overlapping colored patterns that make fringes indistinct.</li>
+            <li><strong>3. Narrow slits:</strong> Slits must be narrow enough to cause diffraction, so the waves spread out and overlap.</li>
+            <li><strong>4. Small slit separation:</strong> The separation d between slits must be comparable to the wavelength λ to produce observable fringe separation.</li>
+            <li><strong>5. Equal amplitude:</strong> For complete destructive interference (dark fringes), the waves should have equal (or nearly equal) amplitudes.</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Path Difference Expressions</h5>
+          <p>Path difference = difference in distance traveled by the two waves to reach a point on the screen.</p>
+        </div>
+        <div class="la-formula">Constructive interference: Δpath = nλ &nbsp; (n = 0, 1, 2, 3...)</div>
+        <div class="la-formula">Destructive interference: Δpath = (n + ½)λ = (2n+1)λ/2 &nbsp; (n = 0, 1, 2...)</div>
+        <div class="la-section">
+          <h5>Fringe Spacing Formula</h5>
+          <p>For Young's Double Slit experiment:</p>
+        </div>
+        <div class="la-formula">Δy = λL/d</div>
+        <div class="la-section">
+          <h5>Explanation of fringe spacing</h5>
+          <p>where Δy = fringe spacing, λ = wavelength, L = distance from slits to screen, d = slit separation. Fringe spacing increases with longer wavelengths and greater screen distance, but decreases with larger slit separation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.5: What is rectification? Explain the operation of a bridge rectifier with diagram.</div>
+        <span class="marks-badge">7 Marks ⭐⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Rectification — Definition</h5>
+          <p>Rectification is the process of converting alternating current (AC), which periodically reverses direction, into direct current (DC), which flows in only one direction. The device used for rectification is a diode, which allows current to flow in only one direction (when forward biased).</p>
+        </div>
+        <div class="la-section">
+          <h5>Types of Rectification</h5>
+          <ul>
+            <li><strong>Half-wave rectification:</strong> Uses one diode. Only half of the AC cycle (either positive or negative half) is passed. The other half is blocked. Output is pulsating DC with gaps.</li>
+            <li><strong>Full-wave rectification:</strong> Uses four diodes (bridge rectifier). Both halves of the AC cycle are converted to DC. No gaps in output.</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Bridge Rectifier — Circuit Description (Draw on paper)</h5>
+          <p>Four diodes (D1, D2, D3, D4) are arranged in a diamond/bridge configuration. AC input is connected across two opposite corners of the bridge. The output (DC) is taken from the other two corners.</p>
+          <ul>
+            <li>Label the four diodes as D1 (top), D2 (right), D3 (left), D4 (bottom)</li>
+            <li>AC input connects left and right nodes</li>
+            <li>DC output (with load resistor R_L) connects top and bottom nodes</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Operation — Positive Half Cycle</h5>
+          <p>During the positive half cycle: current flows through diode D1 (forward biased), through the load R_L, and returns through diode D4 (forward biased). Diodes D2 and D3 are reverse biased and do not conduct. Current through R_L flows from top to bottom.</p>
+        </div>
+        <div class="la-section">
+          <h5>Operation — Negative Half Cycle</h5>
+          <p>During the negative half cycle: current now flows through diode D3 (forward biased), through R_L in the SAME direction as before (top to bottom), and returns through diode D2 (forward biased). Diodes D1 and D4 are reverse biased. Current through R_L again flows from top to bottom — same direction!</p>
+        </div>
+        <div class="la-section">
+          <h5>Output of Bridge Rectifier</h5>
+          <p>Both half cycles produce current in the same direction through the load. The output is a series of positive pulses — pulsating DC with NO gaps. Output frequency = 2 × input frequency (100 Hz for 50 Hz input).</p>
+        </div>
+        <div class="la-section">
+          <h5>Smoothing with a Capacitor</h5>
+          <p>A capacitor is connected in parallel with the load R_L. During voltage peaks: capacitor charges up. When voltage drops: capacitor discharges through R_L, maintaining voltage. This "fills in the dips," producing nearly smooth DC. Larger capacitance or larger R_L → smoother output → less ripple.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.5 OR: What is the photoelectric effect? Explain in detail.</div>
+        <span class="marks-badge">7 Marks ⭐⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Definition</h5>
+          <p>The photoelectric effect is the phenomenon in which electrons are emitted from the surface of a metal when electromagnetic radiation of sufficiently high frequency falls on it.</p>
+          <p>Discovered experimentally by Hertz, explained theoretically by Einstein (1905) — for which he won the Nobel Prize in 1921.</p>
+        </div>
+        <div class="la-section">
+          <h5>Experimental Observations</h5>
+          <ul>
+            <li><strong>1. Threshold frequency (f₀):</strong> Emission occurs only if the frequency of incident light is above a minimum value called threshold frequency. Below f₀, NO electrons are emitted regardless of intensity.</li>
+            <li><strong>2. Instantaneous emission:</strong> When f ≥ f₀, electrons are emitted immediately (no time delay), even in very dim light.</li>
+            <li><strong>3. Intensity vs number:</strong> Increasing intensity (brighter light) increases the NUMBER of emitted electrons (photoelectric current) but does NOT change their maximum kinetic energy.</li>
+            <li><strong>4. Frequency vs KE:</strong> Increasing frequency of incident light increases the MAXIMUM kinetic energy of emitted electrons. KE_max = hf − φ</li>
+            <li><strong>5. Stopping potential:</strong> A negative potential can stop the most energetic electrons. eV_s = KE_max</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Einstein's Photon Explanation</h5>
+          <p>Einstein proposed that light comes in discrete packets called photons, each with energy E = hf. When a photon hits the metal surface, it gives all its energy to ONE electron.</p>
+          <ul>
+            <li>The electron uses some energy to escape the metal surface — this minimum energy is the work function φ = hf₀</li>
+            <li>The remaining energy becomes kinetic energy of the electron</li>
+          </ul>
+        </div>
+        <div class="la-formula">hf = φ + ½mv²_max</div>
+        <div class="la-formula">KE_max = hf − φ = h(f − f₀)</div>
+        <div class="la-section">
+          <h5>Why Classical Wave Theory Failed</h5>
+          <ul>
+            <li>Wave theory predicted: brighter light should give electrons more energy → KE_max should increase with intensity. WRONG — experiment shows KE_max is independent of intensity.</li>
+            <li>Wave theory predicted: any frequency should work given enough time/intensity. WRONG — below f₀, never works no matter how bright.</li>
+            <li>Wave theory predicted: time delay before electrons get enough energy. WRONG — emission is instantaneous.</li>
+            <li>Photon theory correctly explains ALL observations.</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Applications</h5>
+          <ul>
+            <li>Solar cells (photovoltaic panels) — converts light to electricity</li>
+            <li>Photodiodes and phototransistors — light sensors</li>
+            <li>Light meters in cameras</li>
+            <li>Burglar alarm systems (light beam broken → alarm triggered)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.6: Define and explain (a) Luminosity (b) Annihilation reaction.</div>
+        <span class="marks-badge">6 Marks ⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>(a) Luminosity — Definition</h5>
+          <p>Luminosity (L) is defined as the total power of electromagnetic radiation emitted by a star in all directions. It represents the total energy radiated per second by the star.</p>
+          <p><strong>Unit:</strong> Watts (W). The Sun's luminosity ≈ 3.85×10²⁶ W.</p>
+        </div>
+        <div class="la-formula">L = 4πr²σT⁴ &nbsp; (Stefan-Boltzmann Law)</div>
+        <div class="la-section">
+          <h5>Luminosity vs Radiant Flux Intensity</h5>
+          <p>Luminosity is how much energy the star actually emits. Radiant Flux Intensity (F) is how bright it appears to an observer at distance d:</p>
+        </div>
+        <div class="la-formula">F = L / (4πd²)</div>
+        <div class="la-section">
+          <h5>Importance of Luminosity</h5>
+          <ul>
+            <li>By combining Wien's law (to find T) and Stefan-Boltzmann law, we can estimate the radius of a distant star.</li>
+            <li>Standard candles (like Cepheid variable stars with known luminosity) allow us to calculate distances to galaxies using F = L/(4πd²).</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>(b) Annihilation Reaction — Definition</h5>
+          <p>An annihilation reaction occurs when a particle meets its antiparticle and both are completely destroyed. Their combined mass is entirely converted into energy in the form of photons (gamma rays), conserving both mass-energy and momentum.</p>
+        </div>
+        <div class="la-formula">e⁻ + e⁺ → γ + γ</div>
+        <div class="la-section">
+          <h5>Details of Electron-Positron Annihilation</h5>
+          <ul>
+            <li>An electron (e⁻) and a positron (e⁺, the antiparticle of electron) collide and annihilate.</li>
+            <li>Two gamma ray photons are produced, traveling in OPPOSITE directions (180° apart) to conserve momentum.</li>
+            <li>Each photon has energy = 0.511 MeV (the rest mass energy of one electron = m_e c²).</li>
+            <li>Total energy of both photons = 1.022 MeV = energy equivalent of both masses (conservation of energy).</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Conservation Laws</h5>
+          <ul>
+            <li><strong>Mass-energy conserved:</strong> Mass of e⁻ + e⁺ → equivalent energy in gamma photons (E = mc²)</li>
+            <li><strong>Momentum conserved:</strong> Two photons go in opposite directions with equal momenta → total momentum = 0 (same as the slow-moving particles)</li>
+            <li><strong>Charge conserved:</strong> e⁻ (−1) + e⁺ (+1) = 0 charge → photons have zero charge ✓</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Application — PET Scanning</h5>
+          <p>In Positron Emission Tomography (PET) scans, a radioactive tracer that emits positrons is injected. When each positron meets an electron in body tissue, annihilation produces two 0.511 MeV gamma ray photons traveling in opposite directions. These are detected simultaneously by a ring of detectors around the patient, allowing a computer to reconstruct a 3D image of metabolic activity in the body — used to detect cancer, brain disorders, etc.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">Q.6 OR: Explain half-life with examples. Derive the relationship λ = 0.693/T½.</div>
+        <span class="marks-badge">6 Marks ⭐⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Half-Life — Definition</h5>
+          <p>The half-life (T½) of a radioactive substance is the time taken for half of the radioactive nuclei in a given sample to undergo radioactive decay. After each half-life, the number of undecayed nuclei (and the activity) is halved.</p>
+        </div>
+        <div class="la-section">
+          <h5>Key Properties</h5>
+          <ul>
+            <li>Half-life is constant for a given radioactive isotope — it does not change with temperature, pressure, chemical state, or any external factor.</li>
+            <li>After 1 T½: N₀/2 remain</li>
+            <li>After 2 T½: N₀/4 remain</li>
+            <li>After n T½: N₀/2ⁿ remain</li>
+            <li>Half-lives range from tiny fractions of a second (for some artificial isotopes) to billions of years (Uranium-238: T½ ≈ 4.5×10⁹ years)</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Examples</h5>
+          <ul>
+            <li><strong>Carbon-14:</strong> T½ = 5730 years — used in carbon dating to determine age of ancient artifacts and fossils (up to ~50,000 years old)</li>
+            <li><strong>Iodine-131:</strong> T½ = 8 days — used as a medical tracer for thyroid gland diagnosis and treatment</li>
+            <li><strong>Uranium-235:</strong> T½ = 7×10⁸ years — used as nuclear fuel in reactors</li>
+            <li><strong>Radon-222:</strong> T½ = 3.8 days — a radiation hazard in homes</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Derivation of λ = 0.693/T½</h5>
+          <p>From the exponential decay law:</p>
+        </div>
+        <div class="la-formula">N = N₀ e^(−λt)</div>
+        <div class="la-section">
+          <h5>At t = T½, N = N₀/2. Substituting:</h5>
+        </div>
+        <div class="la-formula">N₀/2 = N₀ e^(−λT½)</div>
+        <div class="la-formula">1/2 = e^(−λT½)</div>
+        <div class="la-section">
+          <h5>Taking natural log of both sides:</h5>
+        </div>
+        <div class="la-formula">ln(1/2) = −λT½</div>
+        <div class="la-formula">−ln(2) = −λT½</div>
+        <div class="la-formula">λT½ = ln(2) = 0.693</div>
+        <div class="la-formula">∴ λ = 0.693 / T½ ✓</div>
+        <div class="la-section">
+          <h5>Significance</h5>
+          <p>This relationship connects the half-life T½ (which we can measure experimentally) to the decay constant λ (which appears in all decay equations). Longer T½ means smaller λ (decays more slowly). This formula is essential for all radioactive decay calculations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra bonus long question -->
+    <div class="long-q">
+      <div class="q-header">
+        <div class="q-text">BONUS Q: Explain how the operation of a nuclear reactor works. Describe the role of each component.</div>
+        <span class="marks-badge">8 Marks ⭐⭐⭐</span>
+      </div>
+      <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('shown')">▶ Reveal Full Answer</button>
+      <div class="long-answer">
+        <div class="la-section">
+          <h5>Nuclear Fission Chain Reaction</h5>
+          <p>In a nuclear reactor, the energy is produced by controlled nuclear fission of Uranium-235 (or Plutonium-239). When a slow-moving neutron is absorbed by a U-235 nucleus, the nucleus becomes unstable and splits (fissions) into two smaller nuclei + 2-3 fast neutrons + large amount of energy.</p>
+        </div>
+        <div class="la-formula">n + U-235 → Ba-141 + Kr-92 + 3n + Energy (~200 MeV)</div>
+        <div class="la-section">
+          <h5>Chain Reaction</h5>
+          <p>The 3 neutrons released can each cause further fissions — this is a chain reaction. If uncontrolled, this releases enormous energy explosively (atomic bomb). In a reactor, the chain reaction is carefully controlled so that exactly ONE neutron from each fission causes the next fission (critical condition).</p>
+        </div>
+        <div class="la-section">
+          <h5>Components and Their Roles</h5>
+          <ul>
+            <li><strong>Fuel rods:</strong> Contain enriched uranium (U-235 concentration increased from natural 0.7% to 3-5%). These are the fuel source — fission occurs here.</li>
+            <li><strong>Moderator (water or graphite):</strong> Slows down the fast neutrons produced in fission. Slow (thermal) neutrons are much more effective at causing further fissions in U-235. Water acts as both moderator and coolant.</li>
+            <li><strong>Control rods (cadmium/boron):</strong> Absorb excess neutrons to control the reaction rate. Pushed fully in → reaction stops (SCRAM). Partially withdrawn → sustained chain reaction.</li>
+            <li><strong>Coolant (water):</strong> Flows through the reactor core and carries away the heat generated by fission. The heated water produces steam to drive turbines that generate electricity.</li>
+            <li><strong>Heat exchanger:</strong> Transfers heat from the primary coolant (which may be radioactive) to secondary water loop, which drives the turbines safely.</li>
+            <li><strong>Pressure vessel:</strong> Thick steel vessel containing the reactor core under pressure.</li>
+            <li><strong>Shielding:</strong> Thick concrete and lead walls surrounding the reactor to absorb gamma rays and neutrons, protecting workers and the public.</li>
+            <li><strong>Safety rods:</strong> Emergency shutdown — inserted instantly to completely stop the chain reaction in case of any malfunction.</li>
+          </ul>
+        </div>
+        <div class="la-section">
+          <h5>Why is Uranium Enriched?</h5>
+          <p>Natural uranium contains only 0.7% U-235 (the fissile isotope) and 99.3% U-238 (which does not fission easily). At such low concentration, a chain reaction cannot be sustained. Enrichment increases U-235 to 3-5% for power reactors, making a sustained chain reaction possible.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final message -->
+    <div style="text-align:center; padding: 4rem 2rem; background: radial-gradient(ellipse at center, rgba(255,210,63,0.1) 0%, transparent 70%); border-radius: 24px; margin: 3rem 0;">
+      <div style="font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, #ffd23f, #8ecae6, #f2a154); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem;">YOU'VE GOT THIS.</div>
+      <p style="color: var(--text2); font-size: 1rem; max-width: 500px; margin: 0 auto 1rem;">Every formula is in here. Every concept is explained. Every important question has an answer. Now go sleep, drink water, and walk into that exam room like you own it.</p>
+      <p style="color: var(--accent); font-family: 'Space Mono', monospace; font-size: 0.8rem;">AMK PHYSICS ONE SHOT · FBISE CLASS XII · 2025-26</p>
+      <p style="color: var(--accent4); font-family: 'Space Mono', monospace; font-size: 0.75rem; margin-top: 0.5rem;">Made with 💙 — All the best</p>
+    </div>
+
+  </div>
+</div>
+
+<section class="contact-section">
+  <h3>Need Help? Contact Us</h3>
+  <p class="contact-sub">Stuck on a concept or spotted an error? Reach out directly — replies usually come fast.</p>
+  <div class="contact-buttons">
+    <a class="contact-btn mail" href="mailto:abdulmoiz4557@gmail.com" target="_blank" rel="noopener">
+      <span class="contact-icon">✉️</span> abdulmoiz4557@gmail.com
+    </a>
+    <a class="contact-btn whatsapp" href="https://wa.me/923138354557" target="_blank" rel="noopener">
+      <span class="contact-icon">💬</span> WhatsApp +92 313 8354557
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-title">AMK PHYSICS ONE SHOT REVISION WITH TEST</div>
+  <p>FBISE · Class XII · All Chapters 15–25 · Curriculum 2022-23</p>
+  <p style="margin-top: 0.5rem; color: var(--border);">Chapters covered: Gravitation · Thermodynamics · SHM · Waves & Optics · Electrostatics · AC Circuits · Modern Physics · Nuclear Physics · Cosmology · Earth's Climate · Medical Physics</p>
+</footer>
+
+<div class="contact-fab-wrap" id="contactFabWrap">
+  <a class="contact-option mail" href="mailto:abdulmoiz4557@gmail.com" target="_blank" rel="noopener">
+    <span class="contact-icon">✉️</span> Email us
+  </a>
+  <a class="contact-option whatsapp" href="https://wa.me/923138354557" target="_blank" rel="noopener">
+    <span class="contact-icon">💬</span> WhatsApp
+  </a>
+  <button class="contact-fab" id="contactFabBtn" aria-label="Contact us" aria-expanded="false">✦</button>
+</div>
+
+<script>
+  (function () {
+    const wrap = document.getElementById('contactFabWrap');
+    const btn = document.getElementById('contactFabBtn');
+    btn.addEventListener('click', function () {
+      const isOpen = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) {
+        wrap.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

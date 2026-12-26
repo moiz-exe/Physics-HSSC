@@ -3902,7 +3902,7 @@
       addBookmarkButton(formula, 'formula', title, text, i);
     });
     document.getElementById('showBookmarks')?.addEventListener('click', () => {
-      const items = saved.map(x => ({...x, element: document.querySelector('#' + CSS.escape(x.id.split(':')[1])) || document.querySelector('.chapter')}));
+      const items = saved.map(x => ({...x, element: x.type === 'formula' ? (formulas[Number(x.id.split(':').pop())] || document.querySelector('.chapter')) : (document.getElementById(x.id.split(':')[1]) || document.querySelector('.chapter'))}));
       openModal('My Bookmarks', items);
     });
     document.getElementById('openFormulaFinder')?.addEventListener('click', () => {

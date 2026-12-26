@@ -1119,6 +1119,50 @@
     p, li, .f-note, .n-step { color:#222 !important; }
   }
 
+
+/* ===== SMART LEARNING + EXAM UPGRADE ===== */
+.smart-tools{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:0 0 1.2rem}
+.smart-tool-btn{min-height:44px;border:1px solid var(--border);border-radius:10px;background:rgba(142,202,230,.08);color:var(--text);font:600 .78rem 'DM Sans',sans-serif;cursor:pointer;padding:.6rem .5rem;transition:.2s}
+.smart-tool-btn:hover,.smart-tool-btn:focus-visible{border-color:var(--accent);background:rgba(255,210,63,.12);color:var(--accent);outline:none}
+.smart-tool-note{grid-column:1/-1;color:var(--text2);font-size:.72rem;line-height:1.45}
+.bookmark-chapter,.bookmark-formula{border:1px solid var(--border);border-radius:8px;background:rgba(255,210,63,.08);color:var(--accent);padding:.42rem .7rem;font:600 .75rem 'DM Sans',sans-serif;cursor:pointer}
+.bookmark-chapter{margin-left:auto;white-space:nowrap}
+.bookmark-chapter.saved,.bookmark-formula.saved{background:rgba(124,217,146,.12);border-color:var(--success);color:var(--success)}
+.formula-box{position:relative;padding-bottom:2.8rem}
+.bookmark-formula{position:absolute;bottom:.65rem;right:.65rem}
+.study-modal{position:fixed;inset:0;z-index:1200;background:rgba(4,12,8,.82);display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+.study-modal.open{display:flex}
+.study-modal-panel{width:min(720px,100%);max-height:min(82vh,760px);overflow:auto;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:1.25rem;box-shadow:0 24px 80px #0009}
+.study-modal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.study-modal-head h3{font:700 1.1rem 'Orbitron',sans-serif;color:var(--accent)}
+.study-modal-close{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:.5rem .8rem;cursor:pointer}
+.study-modal-search{width:100%;padding:.8rem 1rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);margin-bottom:1rem;font:inherit}
+.study-modal-list{display:grid;gap:.6rem}
+.study-modal-item{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;padding:.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text2);font-size:.86rem}
+.study-modal-item strong{display:block;color:var(--text);margin-bottom:.2rem}
+.study-modal-item button{flex-shrink:0}
+.exam-console{background:linear-gradient(135deg,rgba(142,202,230,.1),rgba(179,157,219,.09));border:1px solid rgba(142,202,230,.35);border-radius:18px;padding:1.35rem;margin:1.5rem 0 2rem}
+.exam-console h3{font:700 1.2rem 'Orbitron',sans-serif;color:var(--accent3);margin:.2rem 0}
+.exam-console p{color:var(--text2);font-size:.85rem}
+.exam-kicker{font:700 .65rem 'Space Mono',monospace;letter-spacing:.14em;color:var(--accent)}
+.exam-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin:1rem 0}
+.exam-metrics div{background:rgba(0,0,0,.16);border:1px solid var(--border);border-radius:10px;padding:.7rem;text-align:center}
+.exam-metrics strong{display:block;font:700 clamp(1.05rem,3vw,1.5rem) 'Orbitron',sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.exam-metrics span{font: .62rem 'Space Mono',monospace;color:var(--text2);letter-spacing:.08em}
+.exam-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0}
+.exam-btn{border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);padding:.65rem .9rem;font:600 .8rem 'DM Sans',sans-serif;cursor:pointer}
+.exam-btn.primary{background:var(--accent);color:#14241a;border-color:var(--accent)}
+.exam-btn:disabled{opacity:.5;cursor:not-allowed}
+.exam-result{min-height:1.4em}
+.mcq-option{font:inherit;text-align:left;min-height:44px}
+.mcq-option[aria-pressed="true"]{border-color:var(--accent3);background:rgba(142,202,230,.16);color:var(--text)}
+.mcq-option.is-correct{border-color:var(--success);background:rgba(124,217,146,.14);color:var(--success)}
+.mcq-option.is-wrong{border-color:var(--danger);background:rgba(255,84,112,.13);color:var(--danger)}
+.mcq-item.is-graded{border-color:rgba(142,202,230,.4)}
+.mcq-item .answer-reveal{display:none}
+.mcq-item .answer-reveal.shown{display:block}
+@media(max-width:600px){.exam-console{padding:1rem}.exam-actions>*{flex:1 1 100%}.mcq-options{grid-template-columns:1fr}.bookmark-chapter{font-size:.68rem;padding:.35rem .5rem}.study-modal-panel{padding:1rem}}
+
 </style>
 </head>
 <body>
@@ -1148,6 +1192,11 @@
     <div class="study-tools" role="search" aria-label="Find topics in the revision guide">
       <div class="study-search-wrap"><input class="study-search" id="studySearch" type="search" placeholder="Search topics…" autocomplete="off" aria-label="Search study content"></div>
       <div class="study-search-meta"><span class="study-result" id="studyResult" aria-live="polite">11 chapters available</span><button class="tool-button" id="clearSearch" type="button">Clear</button></div>
+    </div>
+    <div class="smart-tools" aria-label="Smart learning tools">
+      <button class="smart-tool-btn" id="showBookmarks" type="button">☆ <span>My Bookmarks</span></button>
+      <button class="smart-tool-btn" id="openFormulaFinder" type="button">∑ <span>Formula Finder</span></button>
+      <div class="smart-tool-note">Save important formulas and chapters for quick revision.</div>
     </div>
     <div class="sidebar-heading">CHAPTERS & PRACTICE</div>
     <nav class="toc" aria-label="Chapter navigation">
@@ -2603,6 +2652,12 @@
     </div>
 
     <!-- ===== SECTION A — MCQs ===== -->
+    <div class="exam-console" id="examConsole">
+      <div><span class="exam-kicker">PRACTICE MODE</span><h3>MCQ Challenge</h3><p>Choose an option for each question. Submit to check your score and review explanations.</p></div>
+      <div class="exam-metrics"><div><strong id="examTimer">25:00</strong><span>TIME LEFT</span></div><div><strong id="examAnswered">0/0</strong><span>ANSWERED</span></div><div><strong id="examScore">—</strong><span>YOUR SCORE</span></div></div>
+      <div class="exam-actions"><button class="exam-btn primary" id="startExam" type="button">Start 25-min timer</button><button class="exam-btn" id="submitExam" type="button">Submit & mark</button><button class="exam-btn" id="resetExam" type="button">Reset answers</button></div>
+      <p class="exam-result" id="examResult" aria-live="polite">Timer starts only when you press Start. You can practise without the timer too.</p>
+    </div>
     <div class="section-label">📝 SECTION — A &nbsp;|&nbsp; MCQs &nbsp;|&nbsp; 17 Marks &nbsp;|&nbsp; 25 Minutes</div>
 
     <div class="mcq-item">
@@ -3771,6 +3826,154 @@
       }, { rootMargin: '-18% 0px -72% 0px' });
       chapters.forEach(section => observer.observe(section));
     }
+  })();
+
+
+  // Smart learning: persistent bookmarks, formula finder and quick revision.
+  (function () {
+    const storageKey = 'amkPhysicsBookmarksV1';
+    const readSaved = () => { try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (_) { return []; } };
+    let saved = readSaved();
+    const persist = () => { try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {} };
+    const chapters = Array.from(document.querySelectorAll('.chapter'));
+    const formulas = Array.from(document.querySelectorAll('.formula-box, .cs-item, .la-formula'));
+    const modal = document.createElement('div');
+    modal.className = 'study-modal';
+    modal.id = 'studyToolsModal';
+    modal.innerHTML = '<div class="study-modal-panel" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle"><div class="study-modal-head"><h3 id="studyModalTitle">Study tools</h3><button class="study-modal-close" type="button" aria-label="Close">✕</button></div><input class="study-modal-search" type="search" placeholder="Search saved items or formulas…" aria-label="Search items"><div class="study-modal-list"></div></div>';
+    document.body.appendChild(modal);
+    const list = modal.querySelector('.study-modal-list');
+    const query = modal.querySelector('.study-modal-search');
+    const close = () => modal.classList.remove('open');
+    modal.querySelector('.study-modal-close').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    function openModal(title, items) {
+      modal.querySelector('#studyModalTitle').textContent = title;
+      query.value = '';
+      render(items);
+      modal.classList.add('open');
+      query.focus();
+      query.oninput = () => render(items);
+    }
+    function render(items) {
+      const term = query.value.trim().toLowerCase();
+      const filtered = items.filter(x => (x.title + ' ' + x.text).toLowerCase().includes(term));
+      list.replaceChildren();
+      if (!filtered.length) { list.textContent = 'No matching items yet. Bookmark a chapter or formula to see it here.'; return; }
+      filtered.forEach(item => {
+        const row = document.createElement('div'); row.className = 'study-modal-item';
+        const content = document.createElement('div');
+        const strong = document.createElement('strong'); strong.textContent = item.title;
+        const body = document.createElement('span'); body.textContent = item.text;
+        content.append(strong, body);
+        const action = document.createElement('button'); action.className = 'bookmark-formula saved'; action.type = 'button'; action.textContent = 'Open';
+        action.addEventListener('click', () => { close(); item.element.scrollIntoView({behavior:'smooth',block:'start'}); });
+        row.append(content, action); list.append(row);
+      });
+    }
+    function makeId(type, element, index) { return type + ':' + (element.closest('.chapter')?.id || 'test') + ':' + index; }
+    function addBookmarkButton(element, type, title, text, index) {
+      const id = makeId(type, element, index);
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = type === 'chapter' ? 'bookmark-chapter' : 'bookmark-formula';
+      button.textContent = saved.some(x => x.id === id) ? '★ Saved' : '☆ Save';
+      if (saved.some(x => x.id === id)) button.classList.add('saved');
+      button.setAttribute('aria-pressed', saved.some(x => x.id === id) ? 'true' : 'false');
+      button.addEventListener('click', () => {
+        const at = saved.findIndex(x => x.id === id);
+        if (at >= 0) saved.splice(at, 1);
+        else saved.push({id,type,title,text});
+        persist();
+        const active = saved.some(x => x.id === id);
+        button.textContent = active ? '★ Saved' : '☆ Save';
+        button.classList.toggle('saved', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      element.append(button);
+    }
+    chapters.forEach((chapter, i) => {
+      const title = chapter.querySelector('.chapter-title')?.textContent.trim() || 'Chapter ' + (i + 1);
+      addBookmarkButton(chapter.querySelector('.chapter-header'), 'chapter', title, 'Chapter quick link', i);
+    });
+    formulas.forEach((formula, i) => {
+      const title = formula.querySelector('.f-name, .cs-label')?.textContent.trim() || 'Formula / equation';
+      const text = formula.querySelector('.f-eq, .cs-val')?.textContent.trim() || formula.textContent.trim();
+      addBookmarkButton(formula, 'formula', title, text, i);
+    });
+    document.getElementById('showBookmarks')?.addEventListener('click', () => {
+      const items = saved.map(x => ({...x, element: x.type === 'formula' ? (formulas[Number(x.id.split(':').pop())] || document.querySelector('.chapter')) : (document.getElementById(x.id.split(':')[1]) || document.querySelector('.chapter'))}));
+      openModal('My Bookmarks', items);
+    });
+    document.getElementById('openFormulaFinder')?.addEventListener('click', () => {
+      const items = formulas.map((el,i) => ({title:el.querySelector('.f-name, .cs-label')?.textContent.trim() || 'Formula / equation',text:el.querySelector('.f-eq, .cs-val')?.textContent.trim() || el.textContent.trim(),element:el}));
+      openModal('Formula Finder', items);
+    });
+  })();
+
+  // Interactive MCQ exam: selectable answers, marking, score and optional countdown.
+  (function () {
+    const questions = Array.from(document.querySelectorAll('#test .mcq-item'));
+    if (!questions.length) return;
+    const answers = new Map();
+    let seconds = 25 * 60, timer = null, submitted = false;
+    const timerEl = document.getElementById('examTimer');
+    const answeredEl = document.getElementById('examAnswered');
+    const scoreEl = document.getElementById('examScore');
+    const resultEl = document.getElementById('examResult');
+    const startBtn = document.getElementById('startExam');
+    const submitBtn = document.getElementById('submitExam');
+    const resetBtn = document.getElementById('resetExam');
+    function renderTimer() { timerEl.textContent = String(Math.floor(seconds/60)).padStart(2,'0') + ':' + String(seconds%60).padStart(2,'0'); }
+    function renderAnswered() { answeredEl.textContent = answers.size + '/' + questions.length; }
+    function correctIndex(question) {
+      const answer = question.querySelector('.ans-text')?.textContent || '';
+      const match = answer.match(/\(([A-D])\)/i);
+      return match ? match[1].toUpperCase().charCodeAt(0)-65 : -1;
+    }
+    questions.forEach((question, qi) => {
+      const options = Array.from(question.querySelectorAll('.mcq-option'));
+      options.forEach((option, oi) => {
+        option.setAttribute('role','button'); option.setAttribute('tabindex','0'); option.setAttribute('aria-pressed','false');
+        const choose = () => {
+          if (submitted) return;
+          answers.set(qi,oi);
+          options.forEach((o,index) => { o.setAttribute('aria-pressed',index===oi?'true':'false'); o.classList.remove('is-correct','is-wrong'); });
+          renderAnswered();
+        };
+        option.addEventListener('click',choose);
+        option.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
+      });
+    });
+    function submit() {
+      if (submitted) return;
+      submitted = true; if(timer) clearInterval(timer);
+      let score = 0;
+      questions.forEach((q,qi) => {
+        const opts = Array.from(q.querySelectorAll('.mcq-option'));
+        const correct = correctIndex(q), selected = answers.get(qi);
+        if(selected===correct) score++;
+        opts.forEach((opt,i) => { if(i===correct) opt.classList.add('is-correct'); if(i===selected && i!==correct) opt.classList.add('is-wrong'); });
+        q.classList.add('is-graded');
+        const reveal=q.querySelector('.answer-reveal'); if(reveal) reveal.classList.add('shown');
+      });
+      scoreEl.textContent=score+'/'+questions.length;
+      resultEl.textContent='You scored '+score+' out of '+questions.length+' ('+Math.round(score/questions.length*100)+'%). Green marks the correct option; red marks your incorrect selection.';
+      startBtn.disabled=true; submitBtn.disabled=true;
+    }
+    startBtn.addEventListener('click',()=>{
+      if(timer||submitted)return;
+      startBtn.disabled=true;
+      timer=setInterval(()=>{seconds--;renderTimer();if(seconds<=0){resultEl.textContent='Time is up — your answers are being marked.';submit();}},1000);
+      resultEl.textContent='Timer running. Good luck!';
+    });
+    submitBtn.addEventListener('click',submit);
+    resetBtn.addEventListener('click',()=>{
+      if(timer)clearInterval(timer);timer=null;seconds=1500;submitted=false;answers.clear();
+      questions.forEach(q=>{q.classList.remove('is-graded');q.querySelectorAll('.mcq-option').forEach(o=>{o.classList.remove('is-correct','is-wrong');o.setAttribute('aria-pressed','false');});q.querySelector('.answer-reveal')?.classList.remove('shown');});
+      scoreEl.textContent='—';resultEl.textContent='Test reset. Start the timer whenever you are ready.';startBtn.disabled=false;submitBtn.disabled=false;renderTimer();renderAnswered();
+    });
+    renderTimer();renderAnswered();
   })();
 
 </script>

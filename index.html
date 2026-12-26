@@ -953,6 +953,47 @@
     .long-q { padding: 1rem; }
   }
 
+
+  /* ===== FLEXIBLE LEFT STUDY DASHBOARD ===== */
+  .dashboard-toggle { display:none; }
+  .study-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:2rem; max-width:1540px; margin:0 auto; padding:1.5rem 2rem 0; align-items:start; }
+  .study-sidebar { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow-y:auto; overscroll-behavior:contain; background:linear-gradient(160deg,rgba(36,64,46,.97),rgba(20,36,26,.98)); border:1px solid var(--border); border-radius:18px; padding:1.15rem; box-shadow:0 18px 50px rgba(0,0,0,.2); scrollbar-width:thin; }
+  .sidebar-brand { display:flex; align-items:center; gap:.75rem; padding:.25rem .15rem 1.1rem; border-bottom:1px solid var(--border); }
+  .sidebar-mark { display:grid; place-items:center; width:43px; height:43px; flex:0 0 43px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent3)); color:#14241a; font:900 .9rem 'Orbitron',sans-serif; }
+  .sidebar-brand strong,.sidebar-brand small { display:block; }
+  .sidebar-brand strong { font:700 .82rem 'Orbitron',sans-serif; letter-spacing:.06em; color:var(--text); }
+  .sidebar-brand small { margin-top:.2rem; font:.62rem 'Space Mono',monospace; color:var(--text2); letter-spacing:.08em; }
+  .sidebar-heading { margin:1.15rem .2rem .65rem; color:var(--text2); font:700 .62rem 'Space Mono',monospace; letter-spacing:.13em; }
+  .study-sidebar .study-tools { display:block; margin:0; padding:0; }
+  .study-sidebar .study-search-wrap { width:100%; }
+  .study-sidebar .study-search { min-height:43px; font-size:.88rem; padding-left:2.35rem; }
+  .study-search-meta { display:flex; align-items:center; justify-content:space-between; gap:.4rem; margin-top:.55rem; }
+  .study-sidebar .study-result { min-width:0; font-size:.7rem; }
+  .study-sidebar .tool-button { min-height:34px; padding:.35rem .6rem; font-size:.72rem; }
+  .study-sidebar .toc { position:static; display:flex; flex-direction:column; align-items:stretch; gap:.28rem; padding:0; margin:0; border:0; background:transparent; overflow:visible; }
+  .study-sidebar .toc a { display:flex; align-items:center; gap:.7rem; min-height:42px; flex:0 0 auto; padding:.48rem .55rem; border:1px solid transparent; border-radius:9px; color:var(--text2); font:500 .78rem 'DM Sans',sans-serif; white-space:normal; text-decoration:none; transition:background .18s,border-color .18s,color .18s; }
+  .study-sidebar .toc a span { display:grid; place-items:center; width:25px; height:25px; flex:0 0 25px; border-radius:7px; background:rgba(242,239,226,.07); color:var(--accent3); font:700 .65rem 'Space Mono',monospace; }
+  .study-sidebar .toc a:hover,.study-sidebar .toc a[aria-current="location"] { color:var(--accent); border-color:rgba(255,210,63,.3); background:rgba(255,210,63,.09); }
+  .study-sidebar .toc a[aria-current="location"] span { background:var(--accent); color:#14241a; }
+  .study-sidebar .toc a.practice-link { margin-top:.45rem; border-top:1px solid var(--border); padding-top:.7rem; color:var(--accent4); }
+  .sidebar-footer { display:flex; align-items:center; gap:.5rem; margin-top:1rem; padding:.85rem .2rem .1rem; border-top:1px solid var(--border); color:var(--text2); font: .58rem 'Space Mono',monospace; letter-spacing:.05em; }
+  .sidebar-status { width:7px; height:7px; border-radius:50%; background:var(--success); box-shadow:0 0 9px var(--success); }
+  .study-layout > #main-content { width:100%; max-width:1100px; min-width:0; margin:0 auto; padding:0 1rem; }
+  .dashboard-backdrop { display:none; }
+  @media (min-width:1500px) { .study-layout { grid-template-columns:280px minmax(0,1fr); gap:2.5rem; padding-left:2.5rem; padding-right:2.5rem; } }
+  @media (max-width:900px) {
+    .study-layout { display:block; padding:0 1rem; }
+    .dashboard-toggle { position:sticky; top:.65rem; z-index:850; display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:.75rem 1rem .5rem; padding:.55rem .9rem; border:1px solid var(--border); border-radius:11px; background:var(--bg2); color:var(--accent); font-weight:700; box-shadow:0 8px 22px rgba(0,0,0,.22); cursor:pointer; }
+    .study-sidebar { position:fixed; z-index:1100; inset:.65rem auto .65rem .65rem; width:min(320px,calc(100vw - 1.3rem)); max-height:none; border-radius:16px; transform:translateX(calc(-100% - 1rem)); transition:transform .25s ease; }
+    body.dashboard-open { overflow:hidden; }
+    body.dashboard-open .study-sidebar { transform:translateX(0); }
+    .dashboard-backdrop { display:block; position:fixed; z-index:1050; inset:0; border:0; background:rgba(0,0,0,.62); opacity:0; visibility:hidden; transition:opacity .2s,visibility .2s; }
+    body.dashboard-open .dashboard-backdrop { opacity:1; visibility:visible; }
+    .study-layout > #main-content { padding:0 .25rem; }
+  }
+  @media (min-width:901px) { .dashboard-toggle { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .study-sidebar,.dashboard-backdrop { transition:none; } }
+
   /* ===== RESPONSIVE / ACCESSIBILITY / UX ENHANCEMENTS ===== */
   :root { color-scheme: dark; scroll-padding-top: 7rem; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -1068,7 +1109,7 @@
   }
   @media print {
     body { background: #fff !important; color: #111 !important; }
-    body::after, .hero::before, .toc, .study-tools, .contact-fab-wrap, .back-to-top, .reading-progress { display:none !important; }
+    body::after, .hero::before, .study-sidebar, .dashboard-toggle, .dashboard-backdrop, .contact-fab-wrap, .back-to-top, .reading-progress { display:none !important; }
     .hero { min-height: 0; background: #fff !important; color:#111; padding: 1rem; }
     .hero h1, .hero h2, .chapter-title, .card-title, .f-eq { -webkit-text-fill-color: #111 !important; color:#111 !important; }
     .container { max-width:none; padding:0; }
@@ -1098,25 +1139,36 @@
   </div>
 </div>
 
-<!-- ===== NAV ===== -->
-<div class="study-tools" role="search" aria-label="Find topics in the revision guide"><div class="study-search-wrap"><input class="study-search" id="studySearch" type="search" placeholder="Search chapters, formulas, concepts…" autocomplete="off" aria-label="Search study content"></div><span class="study-result" id="studyResult" aria-live="polite">11 chapters available</span><button class="tool-button" id="clearSearch" type="button">Clear</button></div>
-<nav class="toc" aria-label="Chapter navigation">
-  <a href="#ch15">CH15: Gravitation</a>
-  <a href="#ch16">CH16: Thermodynamics</a>
-  <a href="#ch17">CH17: Oscillations</a>
-  <a href="#ch18">CH18: Waves & Optics</a>
-  <a href="#ch19">CH19: Electrostatics</a>
-  <a href="#ch20">CH20: AC Circuits</a>
-  <a href="#ch21">CH21: Modern Physics</a>
-  <a href="#ch22">CH22: Nuclear Physics</a>
-  <a href="#ch23">CH23: Cosmology</a>
-  <a href="#ch24">CH24: Earth's Climate</a>
-  <a href="#ch25">CH25: Medical Physics</a>
-  <a href="#test">📋 GUESS PAPER</a>
-</nav>
-
-<!-- ===== MAIN CONTENT ===== -->
-<main class="container" id="main-content" tabindex="-1">
+<!-- ===== LEFT STUDY DASHBOARD ===== -->
+<button class="dashboard-toggle" id="dashboardToggle" type="button" aria-expanded="false" aria-controls="studySidebar">☰ <span>Study dashboard</span></button>
+<div class="study-layout" id="studyLayout">
+  <aside class="study-sidebar" id="studySidebar" aria-label="Study dashboard">
+    <div class="sidebar-brand"><span class="sidebar-mark">AMK</span><div><strong>PHYSICS HUB</strong><small>CLASS XII · FBISE</small></div></div>
+    <div class="sidebar-heading">YOUR STUDY SPACE</div>
+    <div class="study-tools" role="search" aria-label="Find topics in the revision guide">
+      <div class="study-search-wrap"><input class="study-search" id="studySearch" type="search" placeholder="Search topics…" autocomplete="off" aria-label="Search study content"></div>
+      <div class="study-search-meta"><span class="study-result" id="studyResult" aria-live="polite">11 chapters available</span><button class="tool-button" id="clearSearch" type="button">Clear</button></div>
+    </div>
+    <div class="sidebar-heading">CHAPTERS & PRACTICE</div>
+    <nav class="toc" aria-label="Chapter navigation">
+      <a href="#ch15"><span>15</span> Gravitation</a>
+      <a href="#ch16"><span>16</span> Thermodynamics</a>
+      <a href="#ch17"><span>17</span> Oscillations</a>
+      <a href="#ch18"><span>18</span> Waves & Optics</a>
+      <a href="#ch19"><span>19</span> Electrostatics</a>
+      <a href="#ch20"><span>20</span> AC Circuits</a>
+      <a href="#ch21"><span>21</span> Modern Physics</a>
+      <a href="#ch22"><span>22</span> Nuclear Physics</a>
+      <a href="#ch23"><span>23</span> Cosmology</a>
+      <a href="#ch24"><span>24</span> Earth's Climate</a>
+      <a href="#ch25"><span>25</span> Medical Physics</a>
+      <a href="#test" class="practice-link"><span>✦</span> Guess Paper & Test</a>
+    </nav>
+    <div class="sidebar-footer"><span class="sidebar-status"></span> 11 CHAPTERS · ONE SHOT REVISION</div>
+  </aside>
+  <button class="dashboard-backdrop" id="dashboardBackdrop" type="button" aria-label="Close study dashboard"></button>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container" id="main-content" tabindex="-1">
 
 <!-- ==========================================
      CHAPTER 15 — GRAVITATION
@@ -3569,6 +3621,7 @@
 
   </div>
 </main>
+</div><!-- /.study-layout -->
 
 <section class="contact-section">
   <h3>Need Help? Contact Us</h3>
@@ -3612,6 +3665,32 @@
         wrap.classList.remove('open');
         btn.setAttribute('aria-expanded', 'false');
       }
+    });
+  })();
+
+  // Responsive left dashboard: desktop sidebar, mobile slide-in drawer.
+  (function () {
+    const toggle = document.getElementById('dashboardToggle');
+    const backdrop = document.getElementById('dashboardBackdrop');
+    const sidebar = document.getElementById('studySidebar');
+    if (!toggle || !backdrop || !sidebar) return;
+    function setOpen(open) {
+      document.body.classList.toggle('dashboard-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const firstLink = sidebar.querySelector('.toc a:not(.study-hidden)');
+        if (firstLink) firstLink.focus();
+      } else {
+        toggle.focus({ preventScroll: true });
+      }
+    }
+    toggle.addEventListener('click', () => setOpen(!document.body.classList.contains('dashboard-open')));
+    backdrop.addEventListener('click', () => setOpen(false));
+    sidebar.querySelectorAll('.toc a').forEach(link => link.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 900px)').matches) setOpen(false);
+    }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('dashboard-open')) setOpen(false);
     });
   })();
 
